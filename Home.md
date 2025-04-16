@@ -110,7 +110,7 @@ ms.date:  04/15/2025
 <div style="display: flex; align-items: flex-start; gap: 20px; margin: 20px 0;">
   <!-- Imagen a la izquierda -->
   <div style="flex: 1;">
-    <img src="https://github.com/Fern-69/Course-Checkpoint-8/raw/main/constantes2.png" alt="Tabla comparativa" style="max-width: 100%; height: auto;">
+    <img src="https://github.com/Fern-69/Course-Checkpoint-8/raw/main/constantes3.png" alt="Tabla comparativa" style="max-width: 100%; height: auto;">
   </div>
   
   <!-- Tabla a la derecha -->
