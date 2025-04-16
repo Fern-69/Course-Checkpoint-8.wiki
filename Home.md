@@ -102,6 +102,63 @@ ms.date:  04/15/2025
 
 # ¿Cuáles son las diferencias entre const, let y var?
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;En JavaScript, const, let y var se utilizan para declarar variables, pero tienen diferencias importantes en cuanto a alcance/scope (parte del código donde esa variable es accesible y puede ser utilizada), elevación/hoisting (las declaraciones de variables y funciones se mueven al inicio de su ámbito antes de que se ejecute el código)y mutabilidad (si el valor de una variable puede cambiar después de su declaración). 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+<div style="display: flex; align-items: flex-start; gap: 20px; margin: 20px 0;">
+  <!-- Imagen a la izquierda -->
+  <div style="flex: 1;">
+    <img src="https://github.com/Fern-69/Course-Checkpoint-8/raw/main/constantes2.png" alt="Tabla comparativa" style="max-width: 100%; height: auto;">
+  </div>
+  
+  <!-- Tabla a la derecha -->
+  <div style="flex: 1;">
+    <table style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th style="color:orange; border: 1px solid #ddd; padding: 8px; text-align: left;"><strong>Característica</strong></th>
+          <th style="color:rgb(127, 127, 249) ; border: 1px solid #ddd; padding: 8px; text-align: center;"><code><strong>var<strong></code></th>
+          <th style="color:rgb(127, 127, 249); border: 1px solid #ddd; padding: 8px; text-align: center;"><code><strong>let<strong></code></th>
+          <th style="color:rgb(127, 127, 249); border: 1px solid #ddd; padding: 8px; text-align: center;"><code><strong>const<strong></code></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color: #D8A460; border: 1px solid #ddd; padding: 8px;"><strong>Alcance</strong></td>
+          <td style="border: 1px solid #ddd; padding: 8px;">Función: Si se declara dentro de una función, solo es accesible allí. Si se declara fuera de una función, es <stong>global</strong></td>
+          <td style="border: 1px solid #ddd; padding: 8px;"><strong>Bloque</strong>. Solo existe dentro de <code>{} (if, for, funciones, etc.)</code> </td>
+          <td style="border: 1px solid #ddd; padding: 8px;"><strong>Bloque</strong> (Igual que <code>let</code>: block-scoped)</td>
+        </tr>
+        <tr>
+          <td style="color: #D8A460; border: 1px solid #ddd; padding: 8px;"><strong>Hoisting</strong></td>
+          <td style="border: 1px solid #ddd; padding: 8px;"><strong>Sí</strong> (se inicializan con <code>undefined</code>)</td>
+          <td style="border: 1px solid #ddd; padding: 8px;"><strong>Sí</strong> (pero no se puede usar antes de declararla)</td>
+          <td style="border: 1px solid #ddd; padding: 8px;">Igual que <code>let</code> (no accesible antes de su declaración)</td>
+        </tr>
+        <tr>
+          <td style="color: #D8A460; border: 1px solid #ddd; padding: 8px;"><strong>Redeclaración</strong></td>
+          <td style="border: 1px solid #ddd; padding: 8px;"><strong>Sí</strong>, permitida (Puede re-declararse en el mismo ámbito sin errores)</td>
+          <td style="border: 1px solid #ddd; padding: 8px;"><stron>No</strong> permitida</td>
+          <td style="border: 1px solid #ddd; padding: 8px;"><strong>No</strong> permitida</td>
+        </tr>
+        <tr>
+          <td style="color: #D8A460; border: 1px solid #ddd; padding: 8px;"><strong>Mutabilidad/Reasignación</strong></td>
+          <td style="border: 1px solid #ddd; padding: 8px;"><strong>sí</strong></td>
+          <td style="border: 1px solid #ddd; padding: 8px;"><strong>sí</strong> (Su valor puede cambiar)</td>
+          <td style="border: 1px solid #ddd; padding: 8px;"><strong>No</strong> permitida ( pero si es un objeto o array, sus propiedades/elementos sí pueden modificarse)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+
+
 # ¿Qué es una función de flecha?
 
 # ¿Qué es la deconstrucción de variables?
