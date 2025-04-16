@@ -6,6 +6,11 @@ ms.date:  04/15/2025
 ---
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;![Logo_JS_M2C8](https://github.com/user-attachments/assets/6f30def8-e27b-41ab-977b-d16ba59eea83)
+
+
+
 # ¿Qué tipo de bucles hay en JS?
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;En JavaScript, existen varios tipos de bucles para iterar sobre datos y ejecutar código repetidamente.
@@ -143,7 +148,7 @@ ________________________________________________________________________________
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-En resumen:
+📜 En resumen:
 - Usar <code>**const**</code> por defecto (si el valor no cambiará).
 - Usar <code>**let**</code> si es necesario reasignar la variable.
 - Evitar, en lo posible, el uso de <code>**var**</code> 
