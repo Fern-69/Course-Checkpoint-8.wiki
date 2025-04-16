@@ -85,21 +85,10 @@ ms.date:  04/15/2025
      ###### Salida: 1, 2, 3
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+_________________________________________________________________________________________________________________________________________________________
 
-
-
-
-
-
-
-
-
-
-
-
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
  
-
-
 # ¿Cuáles son las diferencias entre const, let y var?
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;En JavaScript, const, let y var se utilizan para declarar variables, pero tienen diferencias importantes en cuanto a alcance/scope (parte del código donde esa variable es accesible y puede ser utilizada), elevación/hoisting (las declaraciones de variables y funciones se mueven al inicio de su ámbito antes de que se ejecute el código)y mutabilidad (si el valor de una variable puede cambiar después de su declaración). 
@@ -152,24 +141,121 @@ ms.date:  04/15/2025
   </div>
 </div>
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
 En resumen:
 - Usar <code>**const**</code> por defecto (si el valor no cambiará).
-- Usar let si es necesario reasignar la variable.
-- Evitar en lo posible var 
+- Usar <code>**let**</code> si es necesario reasignar la variable.
+- Evitar, en lo posible, el uso de <code>**var**</code> 
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+_________________________________________________________________________________________________________________________________________________________
 
-
-
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+ 
 # ¿Qué es una función de flecha?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+_________________________________________________________________________________________________________________________________________________________
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 # ¿Qué es la deconstrucción de variables?
 
+
+
+
+
+
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+_________________________________________________________________________________________________________________________________________________________
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
 # ¿Qué hace el operador de extensión en JS?
 
+
+
+
+
+
+
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+_________________________________________________________________________________________________________________________________________________________
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+ 
 # ¿Qué es la programación orientada a objetos?
+
+
+
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+_________________________________________________________________________________________________________________________________________________________
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 # ¿Qué es una promesa en JS?
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+_________________________________________________________________________________________________________________________________________________________
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+ 
 # ¿Qué hacen async y await por nosotros?
 
 
