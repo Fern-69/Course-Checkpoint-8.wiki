@@ -108,12 +108,10 @@ ms.date:  04/15/2025
 
 
 <div style="display: flex; align-items: flex-start; gap: 20px; margin: 20px 0;">
-  <!-- Imagen a la izquierda -->
   <div style="flex: 1;">
     <img src="https://github.com/Fern-69/Course-Checkpoint-8/raw/main/constantes3.png" alt="Tabla comparativa" style="max-width: 100%; height: auto;">
   </div>
   
-  <!-- Tabla a la derecha -->
   <div style="flex: 1;">
     <table style="width: 100%; border-collapse: collapse;">
       <thead>
@@ -145,8 +143,8 @@ ms.date:  04/15/2025
         </tr>
         <tr>
           <td style="color: #D8A460; border: 1px solid #ddd; padding: 8px;"><strong>Mutabilidad/Reasignación</strong></td>
-          <td style="border: 1px solid #ddd; padding: 8px;"><strong>sí</strong></td>
-          <td style="border: 1px solid #ddd; padding: 8px;"><strong>sí</strong> (Su valor puede cambiar)</td>
+          <td style="border: 1px solid #ddd; padding: 8px;"><strong>Sí</strong></td>
+          <td style="border: 1px solid #ddd; padding: 8px;"><strong>Sí</strong> (Su valor puede cambiar)</td>
           <td style="border: 1px solid #ddd; padding: 8px;"><strong>No</strong> permitida ( pero si es un objeto o array, sus propiedades/elementos sí pueden modificarse)</td>
         </tr>
       </tbody>
@@ -154,7 +152,10 @@ ms.date:  04/15/2025
   </div>
 </div>
 
-
+En resumen:
+- Usar <code>**const**</code> por defecto (si el valor no cambiará).
+- Usar let si es necesario reasignar la variable.
+- Evitar en lo posible var 
 
 
 
