@@ -15,7 +15,7 @@ ms.date:  04/15/2025
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;En JavaScript, existen varios tipos de bucles para iterar sobre datos y ejecutar código repetidamente.
 
-### 1. <ins>Bucles tradicionales</ins>:
+###### 1. <ins>Bucles tradicionales</ins>:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   - ***`for`***: &nbsp;&nbsp;&nbsp;Uso clásico con contador.
@@ -23,7 +23,7 @@ ms.date:  04/15/2025
         for (let i = 0; i < 5; i++) {
           console.log(i);
         }
-      ###### Salida: 1, 2, 3, 4, 5
+      ##### Salida: 1, 2, 3, 4, 5
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
