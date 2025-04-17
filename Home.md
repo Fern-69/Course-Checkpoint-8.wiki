@@ -171,49 +171,48 @@ ________________________________________________________________________________
  
 # ¿Qué es una función de flecha?
 
-nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*) es una forma simplificada de escribir funciones. Tiene diferencias clave con las funciones tradicionales, especialmente en su sintaxis y comportamiento con <code>this</code>.
-###### Su sintaxis básica es:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*) es una forma simplificada de escribir funciones. Tiene diferencias clave con las funciones tradicionales, especialmente en su sintaxis y comportamiento con <code>this</code>.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-        const suma = (a, b) => a + b;
+###### <ins>Su sintaxis básica es</ins>:
 
+      const suma = (a, b) => a + b;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Escrita como función tradicional:
 
-        function suma(a, b) {
-            return a + b;
-        }
+       function suma(a, b) {
+           return a + b;
+       }
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-###### Características principales:
+###### <ins>Características principales</ins>:
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 - Su sintaxis es más concisa; si tiene un solo parámetro, los paréntesis son opcionales:
 
-        const duplicar = x => x * 2;
-        console.log(duplicar(4));
+       const duplicar = x => x * 2;
+       console.log(duplicar(4));
 
-        //Salida: 8
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+       //Salida: 8
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Escrita como función tradicional:
-        function duplicado(x) {
-            return x * 2;
-        }   
-        console.log(duplicado(4));
 
-        //Salida: 8
+         function duplicado(x) {
+             return x * 2;
+         }   
+         console.log(duplicado(4));
+
+         //Salida: 8
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-   
 - Su sintaxis es más concisa: si no tiene parámetros:
 
-         const saludo = () => "Hola";
-         console.log(saludo());
+      const saludo = () => "Hola";
+      console.log(saludo());
 
-         //Salida: Hola
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      //Salida: Hola
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Escrita como función tradicional:
+
         function saludos() {
             return "Adiós";
         }
@@ -226,6 +225,7 @@ nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*)
        const cubo = n => n ** 3;
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Escrita como función tradicional:
+
         function cubos(n) {
             return n ** 3;
         }
@@ -234,64 +234,71 @@ nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*)
 
 - Las **arrow functions** no tienen su propio <code>this</code>. En su lugar, heredan el valor de <code>this</code> del contexto léxico (el ámbito donde fueron definidas). Esto es diferente a las funciones tradicionales, que sí tienen su propio <code>this</code>.
 
-        const persona = {
-            nombre: "Ana",
-            saludar: () => {
-            console.log(this.nombre); 
-            }
-        };
-        persona.saludar();
+   * En este caso, <code>this</code> no es <code>persona</code>, sino el ámbito **global**.
 
-        //Salida: undefined 
+         const persona = {
+             nombre: "Ana",
+             saludar: () => {
+             console.log(this.nombre); 
+             }
+         };
+         persona.saludar();
 
-        En este caso, <code>this</code> no es <code>persona</code>, sino el ámbito **global**.
+         //Salida: undefined 
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-        const equipo = {
-            nombre: "Los Titanes",
-            miembros: ["Ana", "Luis", "Carlos"],
-            listarMiembros: function() {
-                this.miembros.forEach((miembro) => {
-                    console.log(`${miembro} - ${this.nombre}`);
-                });
-            }
-        };
-        equipo.listarMiembros()
+   * En este caso, Arrow function hereda el <code>this</code> de "listarMiembros" (que es el objeto equipo, <code>this</code> = <code>equipo</code>)
 
-        //Salida:Ana - Los Titanes
-                Luis - Los Titanes
-                Carlos - Los Titanes
+         const equipo = {
+             nombre: "Los Titanes",
+             miembros: ["Ana", "Luis", "Carlos"],
+             listarMiembros: function() {
+                 this.miembros.forEach((miembro) => {
+                     console.log(`${miembro} - ${this.nombre}`);
+                 });
+             }
+         };
+         equipo.listarMiembros()
 
-         En este caso, Arrow function hereda el <code>this</code> de "listarMiembros" (que es el objeto equipo, <code>this</code> = <code>equipo</code>).
+         //Salida: Ana - Los Titanes
+                   Luis - Los Titanes
+                   Carlos - Los Titanes
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-  En funciones tradicionales, <code>this</code> depende de cómo se llama la función. Si es un método de un objeto, <code>this</code> es el **objeto**.
+   * En funciones tradicionales, <code>this</code> depende de cómo se llama la función. Si es un método de un objeto, <code>this</code> es el **objeto**.
   
-        const persona = {
-            nombre: "Ana",
-            saludar: function() {
-                console.log(this.nombre); 
-            }
-        };
-        persona.saludar();
-        La ejcución de de este código nos da Ana, porque en este caso, <code>this</code> = <code>persona</code>.
+         const persona = {
+             nombre: "Ana",
+             saludar: function() {
+                 console.log(this.nombre); 
+             }
+         };
+         persona.saludar();
+          
+   &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;La ejecución de de este código nos da Ana, porque en este caso, <code>this</code> = <code>persona</code>.
 
-        const equipo = {
-            nombre: "Los Titanes",
-            miembros: ["Ana", "Luis", "Carlos"],
-            istarMiembros: function() {
-                this.miembros.forEach(function(miembro) {
-                    console.log(`${miembro} - ${this.nombre}`); 
-                });
-            }
-        };
-        equipo.listarMiembros()
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-        //Salida: Ana - undefined
-                  Luis - undefined
-                  Carlos - undefined
+         const equipo = {
+             nombre: "Los Titanes",
+             miembros: ["Ana", "Luis", "Carlos"],
+             istarMiembros: function() {
+                 this.miembros.forEach(function(miembro) {
+                     console.log(`${miembro} - ${this.nombre}`); 
+                 });
+             }
+         };
+         equipo.listarMiembros()
 
-   ###### La función tradicional pierde el <code>this</code> (<code>this</code> = *undefined*) <code>this.nombre</code> = *undefined*
+         //Salida: Ana - undefined
+                   Luis - undefined
+                   Carlos - undefined
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;La función tradicional pierde el <code>this</code> (<code>this</code> = *undefined*) <code>this.nombre</code> = *undefined*
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 📜 En conclusión, usar **arrow functions** cuando haga falta que <code>this</code> sea el del contexto exterior; y funciones tradicionales para métodos o casos donde necesites controlar <code>this</code> . 
 
@@ -310,7 +317,7 @@ ________________________________________________________________________________
 
 1. Desestructuración de Arrays: Extrae elementos de un array en orden.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ejemplo básico:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Ejemplo básico:
 
     const numeros = [1, 2, 3];
 
@@ -321,14 +328,14 @@ ________________________________________________________________________________
     console.log(c); 
     //Salida: 1 / 2 / 3
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Omitir elementos (usando comas):
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Omitir elementos (usando comas):
 
     const [primero, , tercero] = [1, 2, 3];
     console.log(primero); 
     console.log(tercero); 
     //Salida: 1 / 3
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Valores por defecto:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Valores por defecto:
 
     const [x = 10, y = 20] = [5];
     console.log(x); 
@@ -336,7 +343,7 @@ ________________________________________________________________________________
     //Salida: 5 (se asigna el valor proporcionado)
               20 (valor por defecto)
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Intercambiar variables (swap):
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Intercambiar variables (swap):
 
     let a = 1;
     let b = 2;
@@ -348,7 +355,7 @@ ________________________________________________________________________________
 
 2. Desestructuración de Objetos: Extrae propiedades de un objeto por nombre (no por posición).
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ejemplo básico:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Ejemplo básico:
 
     const persona = { nombre: "Ana", edad: 25 };
 
@@ -359,7 +366,7 @@ ________________________________________________________________________________
     console.log(edad);
     //Salida: Ana / 25 
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Renombrar variables:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Renombrar variables:
 
     const persona = { nombre: "Ana", edad: 25 };
 
@@ -368,13 +375,13 @@ ________________________________________________________________________________
     console.log(años);          
     //Salida: Ana / 25
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Valores por defecto:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Valores por defecto:
 
     const { nombre, edad, pais = "Portugal" } = persona;
     console.log(pais); 
     //Salida: Portugal (valor por defecto)
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Desestructuración anidada:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Desestructuración anidada:
 
     const usuario = {
       id: 1,
@@ -389,9 +396,9 @@ ________________________________________________________________________________
     console.log(edad); 
     //Salida: Ana / 25 
 
-1. Desestructuración en Parámetros de Funciones: Útil para extraer propiedades de objetos pasados como argumentos.
+3. Desestructuración en Parámetros de Funciones: Útil para extraer propiedades de objetos pasados como argumentos.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ejemplo:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Ejemplo:
 
     function mostrarUsuario({ nombre, edad }) {
       console.log(`${nombre} tiene ${edad} años`);
@@ -424,7 +431,7 @@ Cuando trabajas con información de una API (como datos de usuarios, productos, 
       "posts": ["Post 1", "Post 2"]
     }
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sin desestructuración, nos produce un código verboso (*código que es innecesariamente largo, repetitivo o detallado, haciendo que sea más difícil de leer, mantener y entender de lo que debería ser)*:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Sin desestructuración, nos produce un código verboso (*código que es innecesariamente largo, repetitivo o detallado, haciendo que sea más difícil de leer, mantener y entender de lo que debería ser)*:
 
     fetch('https://api.example.com/user/1')
       .then(response => response.json())
@@ -436,7 +443,7 @@ Cuando trabajas con información de una API (como datos de usuarios, productos, 
       });
       //Salida: Juan Pérez vive en Madrid
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Con desestructuración (código limpio):
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Con desestructuración (código limpio):
 
     fetch('https://api.example.com/user/1')
       .then(response => response.json())
@@ -445,8 +452,8 @@ Cuando trabajas con información de una API (como datos de usuarios, productos, 
         console.log(posts); // ["Post 1", "Post 2"]
       });
       //Salida: Juan Pérez vive en Madrid
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;###### Se extrae *name*, *email*, *city* y *posts* en una sola línea, evitando repetir <code>data.address.city.</code>, haciendo que el código sea más claro y mantenible.
+     
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Se extrae *name*, *email*, *city* y *posts* en una sola línea, evitando repetir <code>data.address.city.</code>, haciendo que el código sea más claro y mantenible.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
@@ -483,8 +490,9 @@ El **operador de extensión**, copia *arrays/objetos* sin modificar el original 
         console.log(original);
         //Salida *copia*: [1, 2, 3]
         //Salida *original*: [1, 2, 3, 4]
-  ###### Con <code>[...original]</code> se crea un nuevo array idéntico que no afecta a <code>original</code>. 
-  ###### <code>.push(4)</code> añade un nuevo elemnto (4) al original. En la salida vemos que <code>copia</code> es una copia de <code>original</code>, y una vez que añadimos un nuevo elemento a <code>original</code>, este sí varía.
+        Con <code>[...original]</code> se crea un nuevo array idéntico que no afecta a <code>original</code>. 
+        <code>.push(4)</code> añade un nuevo elemnto (4) al original. En la salida vemos que <code>copia</code> es una copia de <code>original</code>, y 
+        una vez que añadimos un nuevo elemento a <code>original</code>, este sí varía.
 
 2. Concatenar arrays
 
@@ -502,7 +510,7 @@ El **operador de extensión**, copia *arrays/objetos* sin modificar el original 
         const numeros = [5, 10, 15];
         console.log(sumar(...numeros)); // 
         //Salida: 30 
-###### Con <code>sumar(...numeros)</code> la función suma todos los elementos como argumentos.
+        Con <code>sumar(...numeros)</code> la función suma todos los elementos como argumentos.
 
 4. Copiar y combinar objetos
 
@@ -511,7 +519,7 @@ El **operador de extensión**, copia *arrays/objetos* sin modificar el original 
 
         console.log(detalles); 
         //Salida: { pais: "México", nombre: "Ana", edad: 25 }
-###### Combina los elementos de <code>detalles</code> con los de <code>usuario</code> y los añade a <code>detalles</code>.
+        Combina los elementos de <code>detalles</code> con los de <code>usuario</code> y los añade a <code>detalles</code>.
 
 5. Convertir un string en array.
 
@@ -519,7 +527,7 @@ El **operador de extensión**, copia *arrays/objetos* sin modificar el original 
         const letras = [...saludo];
         console.log(letras); 
         //Salida: ["H", "o", "l", "a"]
-###### Itera sobre <code>saludo</code
+        Itera sobre <code>saludo</code
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
