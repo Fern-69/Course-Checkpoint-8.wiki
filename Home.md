@@ -23,7 +23,7 @@ ms.date:  04/15/2025
         for (let i = 0; i < 5; i++) {
           console.log(i);
         }
-      ##### Salida: 1, 2, 3, 4, 5
+        // Salida: 1, 2, 3, 4, 5
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
@@ -34,7 +34,7 @@ ms.date:  04/15/2025
           console.log(i);
           i++;
         }
-      ###### Salida: 1, 2, 3, 4, 5
+        // Salida: 1, 2, 3, 4, 5
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
@@ -47,17 +47,17 @@ ms.date:  04/15/2025
         } while (numero !== 7);
 
         console.log("¡Finalmente salió un 7!");
-     ###### Salida: 
-     ###### Número generado: 8
-     ###### Número generado: 9
-     ###### Número generado: 5
-     ###### Número generado: 0
-     ###### Número generado: 7
-     ###### ¡Finalmente salió un 7!
+        // Salida: 
+           Número generado: 8
+           Número generado: 9
+           Número generado: 5
+           Número generado: 0
+           Número generado: 7
+          ¡Finalmente salió un 7!
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-### 2. <ins>Bucles para iterar sobre estructuras de datos</ins>:
+###### 2. <ins>Bucles para iterar sobre estructuras de datos</ins>:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 - ***`for...of`***: &nbsp;&nbsp;&nbsp;Itera sobre valores de arrays, strings, etc.
@@ -66,7 +66,7 @@ ms.date:  04/15/2025
         for (const valor of miLista) {
            console.log(valor); 
         }
-     ###### Salida: a&nbsp;&nbsp;&nbsp;&nbsp; b&nbsp;&nbsp;&nbsp;&nbsp; c
+        // Salida: a&nbsp;&nbsp;&nbsp;&nbsp; b&nbsp;&nbsp;&nbsp;&nbsp; c
   
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
