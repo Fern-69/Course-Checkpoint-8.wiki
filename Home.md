@@ -315,7 +315,8 @@ ________________________________________________________________________________
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; La Desestructuración (Destructuring) es una sintaxis de JavaScript que permite extraer valores de arrays o propiedades de objetos y asignarlos a variables de manera más concisa y legible.
 
-## 1. <ins>Desestructuración de Arrays</ins>: Extrae elementos de un array en orden.
+## 1. <ins>Desestructuración de Arrays</ins>: 
+Extrae elementos de un array en orden.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Ejemplo básico:
 
@@ -353,7 +354,8 @@ ________________________________________________________________________________
     console.log(b);
     //Salida: 2 / 1 (Se realiza un intercambio sin variable temporal)
 
-## 2. <ins>Desestructuración de Objetos</ins>: Extrae propiedades de un objeto por nombre (no por posición).
+## 2. <ins>Desestructuración de Objetos</ins>: 
+Extrae propiedades de un objeto por nombre (no por posición).
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Ejemplo básico:
 
@@ -396,7 +398,8 @@ ________________________________________________________________________________
     console.log(edad); 
     //Salida: Ana / 25 
 
-## 3. <ins>Desestructuración en Parámetros de Funciones</ins>: Útil para extraer propiedades de objetos pasados como argumentos.
+## 3. <ins>Desestructuración en Parámetros de Funciones</ins>: 
+Útil para extraer propiedades de objetos pasados como argumentos.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Ejemplo:
 
@@ -408,7 +411,8 @@ ________________________________________________________________________________
     mostrarUsuario(user);
     //Salida: Luisa tiene 28 años
 
-## 4. <ins>Desestructuración de datos de estructuras complejas</ins>: muy útil para organizar y extraer datos de estructuras complejas (como respuestas de APIs, JSON, props en frameworks como React, etc.), haciendo que el código sea más legible y fácil de manejar.
+## 4. <ins>Desestructuración de datos de estructuras complejas</ins>: 
+mMy útil para organizar y extraer datos de estructuras complejas (como respuestas de APIs, JSON, props en frameworks como React, etc.), haciendo que el código sea más legible y fácil de manejar.
 Cuando trabajas con información de una API (como datos de usuarios, productos, clima, etc.), normalmente recibes objetos anidados (ejemplo: { user: { name, email } }), y arrays de datos (ejemplo: [item1, item2, item3]).
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;La desestructuración te permite extraer solo lo que necesitas de forma directa, evitando accesos repetitivos.
