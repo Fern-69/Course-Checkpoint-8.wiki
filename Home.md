@@ -315,7 +315,7 @@ ________________________________________________________________________________
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; La Desestructuración (Destructuring) es una sintaxis de JavaScript que permite extraer valores de arrays o propiedades de objetos y asignarlos a variables de manera más concisa y legible.
 
-##1. Desestructuración de Arrays: Extrae elementos de un array en orden.
+###### 1. Desestructuración de Arrays: Extrae elementos de un array en orden.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Ejemplo básico:
 
@@ -353,7 +353,7 @@ ________________________________________________________________________________
     console.log(b);
     //Salida: 2 / 1 (Se realiza un intercambio sin variable temporal)
 
-2. Desestructuración de Objetos: Extrae propiedades de un objeto por nombre (no por posición).
+## 2. <ins>Desestructuración de Objetos</ins>: Extrae propiedades de un objeto por nombre (no por posición).
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Ejemplo básico:
 
