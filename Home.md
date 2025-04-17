@@ -90,6 +90,12 @@ ms.date:  04/15/2025
      ###### Salida: 1, 2, 3
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+![tornado_bucle](https://github.com/user-attachments/assets/06498116-548b-448e-8e8e-5a820ae750be )Para más información sobre bucles en JavaScript: 
+ https://www.w3schools.com/js/js_loop_for.asp
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 _________________________________________________________________________________________________________________________________________________________
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -154,38 +160,144 @@ ________________________________________________________________________________
 - Evitar, en lo posible, el uso de <code>**var**</code> 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+![cubo_rubic_variable](https://github.com/user-attachments/assets/e46c072a-fad1-4feb-bc3d-bd79ffa4d7ee) Para más información sobre variables en JavaScript:  https://www.w3schools.com/js/js_variables.asp
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
 _________________________________________________________________________________________________________________________________________________________
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
  
 # ¿Qué es una función de flecha?
 
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*) es una forma simplificada de escribir funciones, introducida en ES6 (2015). Tiene diferencias clave con las funciones tradicionales, especialmente en su sintaxis y comportamiento con <code>this</code>.
+### Su sintaxis básica es:
 
+        const suma = (a, b) => a + b;
 
+###### Escrita como función tradicional:
 
+        function suma(a, b) {
+            return a + b;
+        }
 
+### Características principales:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
+- Su sintaxis es más concisa; si tiene un solo parámetro, los paréntesis son opcionales:
 
+        const duplicar = x => x * 2;
+        console.log(duplicar(4));
 
+        //Salida: 8
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
+   ###### Escrita como función tradicional:
+        function duplicado(x) {
+            return x * 2;
+        }   
+        console.log(duplicado(4));
 
+        //Salida: 8
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+   
+- Su sintaxis es más concisa: si no tiene parámetros:
 
+         const saludo = () => "Hola";
+         console.log(saludo());
 
+         //Salida: Hola
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
+   ###### Escrita como función tradicional:
+        function saludos() {
+            return "Adiós";
+        }
+        console.log(saludos());
 
+        //Salida: Adiós
 
+- Retorno implícito: Permite omitir la palabra clave <code>return</code> y las llaves <code>{}</code> cuando la función consiste en una sola expresión. 
 
+       const cubo = n => n ** 3;
 
+   ###### Escrita como función tradicional:
+        function cubos(n) {
+            return n ** 3;
+        }
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
+- Las **arrow functions** no tienen su propio <code>this</code>. En su lugar, heredan el valor de <code>this</code> del contexto léxico (el ámbito donde fueron definidas). Esto es diferente a las funciones tradicionales, que sí tienen su propio <code>this</code>.
 
+        const persona = {
+            nombre: "Ana",
+            saludar: () => {
+            console.log(this.nombre); 
+            }
+        };
+        persona.saludar();
 
+        //Salida: undefined 
 
+   ###### En este caso, <code>this</code> no es <code>persona</code>, sino el ámbito **global**.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
+        const equipo = {
+            nombre: "Los Titanes",
+            miembros: ["Ana", "Luis", "Carlos"],
+            listarMiembros: function() {
+                this.miembros.forEach((miembro) => {
+                    console.log(`${miembro} - ${this.nombre}`);
+                });
+            }
+        };
+        equipo.listarMiembros()
 
+        //Salida:Ana - Los Titanes
+                Luis - Los Titanes
+                Carlos - Los Titanes
+
+   ###### En este caso, Arrow function hereda el <code>this</code> de "listarMiembros" (que es el objeto equipo, <code>this</code> = <code>equipo</code>).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+  En funciones tradicionales, <code>this</code> depende de cómo se llama la función. Si es un método de un objeto, <code>this</code> es el **objeto**.
+  
+        const persona = {
+            nombre: "Ana",
+            saludar: function() {
+                console.log(this.nombre); 
+            }
+        };
+        persona.saludar();
+   ###### La ejcución de de este código nos da Ana, porque en este caso, <code>this</code> = <code>persona</code>.
+
+        const equipo = {
+            nombre: "Los Titanes",
+            miembros: ["Ana", "Luis", "Carlos"],
+            istarMiembros: function() {
+                this.miembros.forEach(function(miembro) {
+                    console.log(`${miembro} - ${this.nombre}`); 
+                });
+            }
+        };
+        equipo.listarMiembros()
+
+        //Salida: Ana - undefined
+                  Luis - undefined
+                  Carlos - undefined
+
+   ###### La función tradicional pierde el <code>this</code> (<code>this</code> = *undefined*) <code>this.nombre</code> = *undefined*
+
+📜 En conclusión, usar **arrow functions** cuando haga falta que <code>this</code> sea el del contexto exterior; y funciones tradicionales para métodos o casos donde necesites controlar <code>this</code> . 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+![images3](https://github.com/user-attachments/assets/d4d9c13c-9019-41a7-b5a7-3709f84808d6)
+ Para más información sobre las **funciones de flecha** en JavaScript:  https://www.w3schools.com/Js/js_arrow_function.asp
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 _________________________________________________________________________________________________________________________________________________________
@@ -199,8 +311,9 @@ ________________________________________________________________________________
 
 
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-
+Para más información sobre la deconstrucción de variables en JavaScript:https://www.w3schools.com/Js/js_arrow_function.asp
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 _________________________________________________________________________________________________________________________________________________________
@@ -216,7 +329,7 @@ ________________________________________________________________________________
 
 
 
-
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 _________________________________________________________________________________________________________________________________________________________
