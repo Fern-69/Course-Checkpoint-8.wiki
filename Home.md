@@ -171,7 +171,7 @@ ________________________________________________________________________________
  
 # ¿Qué es una función de flecha?
 
-nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*) es una forma simplificada de escribir funciones, introducida en ES6 (2015). Tiene diferencias clave con las funciones tradicionales, especialmente en su sintaxis y comportamiento con <code>this</code>.
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*) es una forma simplificada de escribir funciones. Tiene diferencias clave con las funciones tradicionales, especialmente en su sintaxis y comportamiento con <code>this</code>.
 ### Su sintaxis básica es:
 
         const suma = (a, b) => a + b;
@@ -296,8 +296,7 @@ nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*)
 📜 En conclusión, usar **arrow functions** cuando haga falta que <code>this</code> sea el del contexto exterior; y funciones tradicionales para métodos o casos donde necesites controlar <code>this</code> . 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-![images3](https://github.com/user-attachments/assets/d4d9c13c-9019-41a7-b5a7-3709f84808d6)
- Para más información sobre las **funciones de flecha** en JavaScript:  https://www.w3schools.com/Js/js_arrow_function.asp
+![images3](https://github.com/user-attachments/assets/d4d9c13c-9019-41a7-b5a7-3709f84808d6) Para más información sobre las **funciones de flecha** en JavaScript:  https://www.w3schools.com/Js/js_arrow_function.asp
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 _________________________________________________________________________________________________________________________________________________________
@@ -305,15 +304,164 @@ ________________________________________________________________________________
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 # ¿Qué es la deconstrucción de variables?
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; La Desestructuración (Destructuring) es una sintaxis de JavaScript que permite extraer valores de arrays o propiedades de objetos y asignarlos a variables de manera más concisa y legible.
 
+1. Desestructuración de Arrays: Extrae elementos de un array en orden.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ejemplo básico:
+
+    const numeros = [1, 2, 3];
+
+    const [a, b, c] = numeros;
+
+    console.log(a); 
+    console.log(b); 
+    console.log(c); 
+    //Salida: 1 / 2 / 3
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Omitir elementos (usando comas):
+
+    const [primero, , tercero] = [1, 2, 3];
+    console.log(primero); 
+    console.log(tercero); 
+    //Salida: 1 / 3
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Valores por defecto:
+
+    const [x = 10, y = 20] = [5];
+    console.log(x); 
+    console.log(y); 
+    //Salida: 5 (se asigna el valor proporcionado)
+              20 (valor por defecto)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Intercambiar variables (swap):
+
+    let a = 1;
+    let b = 2;
+
+    [a, b] = [b, a];
+    console.log(a);
+    console.log(b);
+    //Salida: 2 / 1 (Se realiza un intercambio sin variable temporal)
+
+2. Desestructuración de Objetos: Extrae propiedades de un objeto por nombre (no por posición).
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ejemplo básico:
+
+    const persona = { nombre: "Ana", edad: 25 };
+
+    // Desestructuración
+    const { nombre, edad } = persona;
+
+    console.log(nombre); 
+    console.log(edad);
+    //Salida: Ana / 25 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Renombrar variables:
+
+    const persona = { nombre: "Ana", edad: 25 };
+
+    const { nombre: nombreCompleto, edad: años } = persona;
+    console.log(nombreCompleto); 
+    console.log(años);          
+    //Salida: Ana / 25
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Valores por defecto:
+
+    const { nombre, edad, pais = "Portugal" } = persona;
+    console.log(pais); 
+    //Salida: Portugal (valor por defecto)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Desestructuración anidada:
+
+    const usuario = {
+      id: 1,
+      info: {
+        nombre: "Ana",
+        edad: 25,
+      },
+    };
+
+    const { info: { nombre, edad } } = usuario;
+    console.log(nombre); 
+    console.log(edad); 
+    //Salida: Ana / 25 
+
+1. Desestructuración en Parámetros de Funciones: Útil para extraer propiedades de objetos pasados como argumentos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ejemplo:
+
+    function mostrarUsuario({ nombre, edad }) {
+      console.log(`${nombre} tiene ${edad} años`);
+    }
+
+    const user = { nombre: "Luisa", edad: 28 };
+    mostrarUsuario(user);
+    //Salida: Luisa tiene 28 años
+
+4. Desestructuración de datos de estructuras complejas: muy útil para organizar y extraer datos de estructuras complejas (como respuestas de APIs, JSON, props en frameworks como React, etc.), haciendo que el código sea más legible y fácil de manejar.
+Cuando trabajas con información de una API (como datos de usuarios, productos, clima, etc.), normalmente recibes objetos anidados (ejemplo: { user: { name, email } }), y arrays de datos (ejemplo: [item1, item2, item3]).
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;La desestructuración te permite extraer solo lo que necesitas de forma directa, evitando accesos repetitivos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ejemplo práctico con una API:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Imaginemos que hemos recibido la siguiente JSON de una API de usuarios.
+> JSON: (JavaScript Object Notation) es un formato de texto ligero y estándar para intercambiar datos entre sistemas. Está basado en la sintaxis de los objetos de JavaScript, pero es independiente del lenguaje, lo que significa que puede ser leído y generado por casi cualquier lenguaje de programación (Python, Java, PHP, C#, etc.).
+
+    {
+      "id": 1,
+      "name": "Juan Pérez",
+      "email": "juan@example.com",
+      "address": {
+        "city": "Madrid",
+        "country": "España"
+      },
+      "posts": ["Post 1", "Post 2"]
+    }
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sin desestructuración, nos produce un código verboso (*código que es innecesariamente largo, repetitivo o detallado, haciendo que sea más difícil de leer, mantener y entender de lo que debería ser)*:
+
+    fetch('https://api.example.com/user/1')
+      .then(response => response.json())
+      .then(data => {
+        const name = data.name;
+        const email = data.email;
+        const city = data.address.city;
+        console.log(`${name} vive en ${city}`); 
+      });
+      //Salida: Juan Pérez vive en Madrid
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Con desestructuración (código limpio):
+
+    fetch('https://api.example.com/user/1')
+      .then(response => response.json())
+      .then(({ name, email, address: { city }, posts }) => {
+        console.log(`${name} vive en ${city}`); 
+        console.log(posts); // ["Post 1", "Post 2"]
+      });
+      //Salida: Juan Pérez vive en Madrid
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;###### Se extrae *name*, *email*, *city* y *posts* en una sola línea, evitando repetir <code>data.address.city.</code>, haciendo que el código sea más claro y mantenible.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+📜 En definitiva, la desestructuración hace el código más limpio y evita repetir accesos como objeto.propiedad. Es una técnica esencial en JavaScript moderno. 
 
 
 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-Para más información sobre la deconstrucción de variables en JavaScript:https://www.w3schools.com/Js/js_arrow_function.asp
+
+![desustructuración2](https://github.com/user-attachments/assets/d3207c5b-49fb-4c19-9bfc-12d956d275fc)
+
+
+Para más información sobre la desestructuración de variables en JavaScript: https://www.w3schools.com/js/js_destructuring.asp
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 _________________________________________________________________________________________________________________________________________________________
@@ -321,6 +469,7 @@ ________________________________________________________________________________
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 # ¿Qué hace el operador de extensión en JS?
+
 
 
 
