@@ -452,14 +452,9 @@ Cuando trabajas con información de una API (como datos de usuarios, productos, 
 
 📜 En definitiva, la desestructuración hace el código más limpio y evita repetir accesos como objeto.propiedad. Es una técnica esencial en JavaScript moderno. 
 
-
-
-
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-
 ![desustructuración2](https://github.com/user-attachments/assets/d3207c5b-49fb-4c19-9bfc-12d956d275fc)
-
 
 Para más información sobre la desestructuración de variables en JavaScript: https://www.w3schools.com/js/js_destructuring.asp
 
@@ -470,15 +465,71 @@ ________________________________________________________________________________
 
 # ¿Qué hace el operador de extensión en JS?
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;El **operador de extensión** (*spread operator*), representado por tres puntos <code>(...)</code>, es una sintaxis de JavaScript que permite "expandir" o "descomponer" elementos iterables (como *arrays*, *objetos*, *strings*, etc.) en situaciones donde se esperan múltiples elementos individuales.
 
+El **operador de extensión**, copia *arrays/objetos* sin modificar el original (evita mutaciones), combina estructuras de datos de forma limpia, pasa elementos iterables como argumentos en funciones, convierte *strings* en *arrays* de caracteres.
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
+1. Copia de un array.
 
+        const original = [1, 2, 3];
+        const copia = [...original];
 
+        console.log(copia); 
+        original.push(4);   
+        console.log(original);
+        //Salida *copia*: [1, 2, 3]
+        //Salida *original*: [1, 2, 3, 4]
+  ###### Con <code>[...original]</code> se crea un nuevo array idéntico que no afecta a <code>original</code>. 
+  ###### <code>.push(4)</code> añade un nuevo elemnto (4) al original. En la salida vemos que <code>copia</code> es una copia de <code>original</code>, y una vez que añadimos un nuevo elemento a <code>original</code>, este sí varía.
 
+2. Concatenar arrays
 
-https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax
+        const arr1 = [1, 2];
+        const arr2 = [3, 4];
+        const combinado = [...arr1, ...arr2];
+        //Salida: [1, 2, 3, 4]
+
+3. Pasar elementos como argumentos a una función
+
+        function sumar(a, b, c) {
+          return a + b + c;
+        }
+
+        const numeros = [5, 10, 15];
+        console.log(sumar(...numeros)); // 
+        //Salida: 30 
+###### Con <code>sumar(...numeros)</code> la función suma todos los elementos como argumentos.
+
+4. Copiar y combinar objetos
+
+        const usuario = { nombre: "Ana", edad: 25 };
+        const detalles = { pais: "México", ...usuario };
+
+        console.log(detalles); 
+        //Salida: { pais: "México", nombre: "Ana", edad: 25 }
+###### Combina los elementos de <code>detalles</code> con los de <code>usuario</code> y los añade a <code>detalles</code>.
+
+5. Convertir un string en array.
+
+        const saludo = "Hola";
+        const letras = [...saludo];
+        console.log(letras); 
+        //Salida: ["H", "o", "l", "a"]
+###### Itera sobre <code>saludo</code
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+📜 El **operador de extensión** (...) es una herramienta poderosa y concisa para manipular datos en JavaScript, mejorando la legibilidad y evitando código repetitivo. Podemos utilizarlo para clonar arrays/objetos sin mutar el original, unir múltiples arrays/objetos en uno solo, pasar arrays como argumentos en funciones.Convertir iterables a arrays.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+![operador_extensión2](https://github.com/user-attachments/assets/3472e6d5-fc42-457b-bcc7-683fc3831f33)
+
+Para más información sobre el operador de extensión en JavaScript:  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 _________________________________________________________________________________________________________________________________________________________
