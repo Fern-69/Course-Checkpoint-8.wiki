@@ -15,7 +15,7 @@ ms.date:  04/15/2025
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;En JavaScript, existen varios tipos de bucles para iterar sobre datos y ejecutar código repetidamente.
 
-###### 1. <ins>Bucles tradicionales</ins>:
+## 1. <ins>Bucles tradicionales</ins>:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   - ***`for`***: &nbsp;&nbsp;&nbsp;Uso clásico con contador.
@@ -57,7 +57,7 @@ ms.date:  04/15/2025
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-###### 2. <ins>Bucles para iterar sobre estructuras de datos</ins>:
+## 2. <ins>Bucles para iterar sobre estructuras de datos</ins>:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 - ***`for...of`***: &nbsp;&nbsp;&nbsp;Itera sobre valores de arrays, strings, etc.
@@ -174,7 +174,7 @@ ________________________________________________________________________________
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*) es una forma simplificada de escribir funciones. Tiene diferencias clave con las funciones tradicionales, especialmente en su sintaxis y comportamiento con <code>this</code>.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-###### <ins>Su sintaxis básica es</ins>:
+## <ins>Su sintaxis básica es</ins>:
 
       const suma = (a, b) => a + b;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Escrita como función tradicional:
@@ -184,7 +184,7 @@ ________________________________________________________________________________
        }
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-###### <ins>Características principales</ins>:
+## <ins>Características principales</ins>:
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 - Su sintaxis es más concisa; si tiene un solo parámetro, los paréntesis son opcionales:
@@ -315,7 +315,7 @@ ________________________________________________________________________________
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; La Desestructuración (Destructuring) es una sintaxis de JavaScript que permite extraer valores de arrays o propiedades de objetos y asignarlos a variables de manera más concisa y legible.
 
-###### 1. Desestructuración de Arrays: Extrae elementos de un array en orden.
+## 1. <ins>Desestructuración de Arrays</ins>: Extrae elementos de un array en orden.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Ejemplo básico:
 
@@ -396,7 +396,7 @@ ________________________________________________________________________________
     console.log(edad); 
     //Salida: Ana / 25 
 
-3. Desestructuración en Parámetros de Funciones: Útil para extraer propiedades de objetos pasados como argumentos.
+## 3. <ins>Desestructuración en Parámetros de Funciones</ins>: Útil para extraer propiedades de objetos pasados como argumentos.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Ejemplo:
 
@@ -408,7 +408,7 @@ ________________________________________________________________________________
     mostrarUsuario(user);
     //Salida: Luisa tiene 28 años
 
-4. Desestructuración de datos de estructuras complejas: muy útil para organizar y extraer datos de estructuras complejas (como respuestas de APIs, JSON, props en frameworks como React, etc.), haciendo que el código sea más legible y fácil de manejar.
+## 4. <ins>Desestructuración de datos de estructuras complejas</ins>: muy útil para organizar y extraer datos de estructuras complejas (como respuestas de APIs, JSON, props en frameworks como React, etc.), haciendo que el código sea más legible y fácil de manejar.
 Cuando trabajas con información de una API (como datos de usuarios, productos, clima, etc.), normalmente recibes objetos anidados (ejemplo: { user: { name, email } }), y arrays de datos (ejemplo: [item1, item2, item3]).
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;La desestructuración te permite extraer solo lo que necesitas de forma directa, evitando accesos repetitivos.
@@ -480,7 +480,7 @@ El **operador de extensión**, copia *arrays/objetos* sin modificar el original 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-1. Copia de un array.
+## 1. <ins>Copia de un array</ins>
 
         const original = [1, 2, 3];
         const copia = [...original];
@@ -494,14 +494,14 @@ El **operador de extensión**, copia *arrays/objetos* sin modificar el original 
         <code>.push(4)</code> añade un nuevo elemnto (4) al original. En la salida vemos que <code>copia</code> es una copia de <code>original</code>, y 
         una vez que añadimos un nuevo elemento a <code>original</code>, este sí varía.
 
-2. Concatenar arrays
+## 2. <ins>Concatenar arrays</ins>
 
         const arr1 = [1, 2];
         const arr2 = [3, 4];
         const combinado = [...arr1, ...arr2];
         //Salida: [1, 2, 3, 4]
 
-3. Pasar elementos como argumentos a una función
+## 3. <ins>Pasar elementos como argumentos a una función</ins>
 
         function sumar(a, b, c) {
           return a + b + c;
@@ -512,7 +512,7 @@ El **operador de extensión**, copia *arrays/objetos* sin modificar el original 
         //Salida: 30 
         Con <code>sumar(...numeros)</code> la función suma todos los elementos como argumentos.
 
-4. Copiar y combinar objetos
+## 4. <ins>Copiar y combinar objetos</ins>
 
         const usuario = { nombre: "Ana", edad: 25 };
         const detalles = { pais: "México", ...usuario };
@@ -521,7 +521,7 @@ El **operador de extensión**, copia *arrays/objetos* sin modificar el original 
         //Salida: { pais: "México", nombre: "Ana", edad: 25 }
         Combina los elementos de <code>detalles</code> con los de <code>usuario</code> y los añade a <code>detalles</code>.
 
-5. Convertir un string en array.
+## 5. <ins>Convertir un string en array</ins>
 
         const saludo = "Hola";
         const letras = [...saludo];
