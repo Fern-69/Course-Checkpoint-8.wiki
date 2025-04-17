@@ -176,13 +176,13 @@ nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*)
 
         const suma = (a, b) => a + b;
 
-    ###### Escrita como función tradicional:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Escrita como función tradicional:
 
         function suma(a, b) {
             return a + b;
         }
 
-### Características principales:
+###### Características principales:
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 - Su sintaxis es más concisa; si tiene un solo parámetro, los paréntesis son opcionales:
@@ -194,7 +194,7 @@ nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-   ###### Escrita como función tradicional:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Escrita como función tradicional:
         function duplicado(x) {
             return x * 2;
         }   
@@ -213,7 +213,7 @@ nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-   ###### Escrita como función tradicional:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Escrita como función tradicional:
         function saludos() {
             return "Adiós";
         }
@@ -225,7 +225,7 @@ nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*)
 
        const cubo = n => n ** 3;
 
-   ###### Escrita como función tradicional:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Escrita como función tradicional:
         function cubos(n) {
             return n ** 3;
         }
@@ -244,7 +244,7 @@ nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*)
 
         //Salida: undefined 
 
-   ###### En este caso, <code>this</code> no es <code>persona</code>, sino el ámbito **global**.
+        En este caso, <code>this</code> no es <code>persona</code>, sino el ámbito **global**.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
         const equipo = {
@@ -262,7 +262,7 @@ nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*)
                 Luis - Los Titanes
                 Carlos - Los Titanes
 
-   ###### En este caso, Arrow function hereda el <code>this</code> de "listarMiembros" (que es el objeto equipo, <code>this</code> = <code>equipo</code>).
+         En este caso, Arrow function hereda el <code>this</code> de "listarMiembros" (que es el objeto equipo, <code>this</code> = <code>equipo</code>).
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
   En funciones tradicionales, <code>this</code> depende de cómo se llama la función. Si es un método de un objeto, <code>this</code> es el **objeto**.
@@ -274,7 +274,7 @@ nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*)
             }
         };
         persona.saludar();
-   ###### La ejcución de de este código nos da Ana, porque en este caso, <code>this</code> = <code>persona</code>.
+        La ejcución de de este código nos da Ana, porque en este caso, <code>this</code> = <code>persona</code>.
 
         const equipo = {
             nombre: "Los Titanes",
