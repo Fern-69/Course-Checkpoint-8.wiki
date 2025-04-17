@@ -77,7 +77,7 @@ ms.date:  04/15/2025
         for (const clave in obj) {
            console.log(clave);
         }
-     ###### Salida: a&nbsp;&nbsp;&nbsp;&nbsp; b
+        // Salida: a&nbsp;&nbsp;&nbsp;&nbsp; b
 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -87,7 +87,7 @@ ms.date:  04/15/2025
             console.log(valor); 
          });
         }
-     ###### Salida: 1, 2, 3
+        // Salida: 1, 2, 3
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 ![tornado_bucle](https://github.com/user-attachments/assets/06498116-548b-448e-8e8e-5a820ae750be )Para más información sobre bucles en JavaScript: 
@@ -172,11 +172,11 @@ ________________________________________________________________________________
 # ¿Qué es una función de flecha?
 
 nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*) es una forma simplificada de escribir funciones. Tiene diferencias clave con las funciones tradicionales, especialmente en su sintaxis y comportamiento con <code>this</code>.
-### Su sintaxis básica es:
+###### Su sintaxis básica es:
 
         const suma = (a, b) => a + b;
 
-###### Escrita como función tradicional:
+    ###### Escrita como función tradicional:
 
         function suma(a, b) {
             return a + b;
