@@ -627,7 +627,7 @@ Como resultado, cada instancia (perro1, perro2...) es un objeto independiente co
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 ## Características de las Clases en JavaScript
-  1. <ins>**Encapsulación**</ins>: Es la agrupación de datos y funciones en un componente, como una clase, y el control de su acceso. Esto permite ocultar los detalles internos de un objeto y exponer solo lo que es necesario para el resto del sistema.
+  ### 1. <ins>**Encapsulación**</ins>: Es la agrupación de datos y funciones en un componente, como una clase, y el control de su acceso. Esto permite ocultar los detalles internos de un objeto y exponer solo lo que es necesario para el resto del sistema.
   JavaScript Usa <code>#</code> para propiedades/métodos privados.
 
     class CuentaBancaria {
@@ -655,7 +655,7 @@ Como resultado, cada instancia (perro1, perro2...) es un objeto independiente co
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-  2. <ins>**Herencia**</ins>: Es un mecanismo que permite reutilizar código al transmitir características de una clase a otra. Esto facilita la creación de clases más organizadas y jerárquicas; Es como pasar características de padres (Clase Padre o Base) a hijos (Clase Hija o Heredera).
+  ### 2. <ins>**Herencia**</ins>: Es un mecanismo que permite reutilizar código al transmitir características de una clase a otra. Esto facilita la creación de clases más organizadas y jerárquicas; Es como pasar características de padres (Clase Padre o Base) a hijos (Clase Hija o Heredera).
    Se usa <code>extends</code> para heredar y <code>super()</code> para llamar al constructor padre.
 
     class Vehiculo {
@@ -691,7 +691,7 @@ Como resultado, cada instancia (perro1, perro2...) es un objeto independiente co
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
- 3. <ins>Polimorfismo</ins>: (Significa "muchas formas") Es la capacidad de un objeto de comportarse de manera diferente según el contexto, es decir, según cómo se le use. Esto se logra mediante la sobrescritura de métodos (Una clase hija redefine un método de la clase padre), y con interfaces comunes (Distintas clases implementan métodos con el mismo nombre pero diferente comportamiento.
+ ### 3. <ins>Polimorfismo</ins>: (Significa "muchas formas") Es la capacidad de un objeto de comportarse de manera diferente según el contexto, es decir, según cómo se le use. Esto se logra mediante la sobrescritura de métodos (Una clase hija redefine un método de la clase padre), y con interfaces comunes (Distintas clases implementan métodos con el mismo nombre pero diferente comportamiento.
  🦆 ***"Duck Typing", "Si camina como un pato, nada como un pato y hace 'cuac' como un pato, entonces es un pato"***: No importa el tipo de objeto, sino que tenga los métodos o propiedades que necesitamos.
 
           class Pajaro {
@@ -721,14 +721,16 @@ Como resultado, cada instancia (perro1, perro2...) es un objeto independiente co
           reproducirSonido(miTelefono);  // "¡Ring ring!"
           reproducirSonido({});          // "Este objeto no hace sonidos."
 
-  ###### Mismo método, diferentes implementaciones. Cada clase (Pajaro, Telefono) tiene su propia implementación de <code>.hacerSonido()</code>. Un mismo nombre de método (<code>hacerSonido</code>) produce resultados distintos según la clase.
-  ###### La función <code>reproducirSonido</code> es polimórfica. Acepta cualquier objeto que tenga el método <code>.hacerSonido()</code>, sin importar su tipo.
+   Mismo método, diferentes implementaciones. Cada clase (Pajaro, Telefono) tiene su propia implementación de <code>.hacerSonido()</code>. Un mismo 
+   nombre de método (<code>hacerSonido</code>) produce resultados distintos según la clase.
+   La función <code>reproducirSonido</code> es polimórfica. Acepta cualquier objeto que tenga el método <code>.hacerSonido()</code>, sin importar su 
+   tipo.
 
 El polimorfismo en este ejemplo de ***Duck Typing*** está presente en el hecho de que diferentes clases (objetos) responden al mismo método <code>hacerSonido()</code> de manera distinta, sin necesidad de herencia compartida. Es un polimorfismo basado en comportamiento en lugar de herencia clásica. 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
- 4. <ins>Abstracción</ins>: Simplificar objetos complejos ocultando detalles innecesarios. Es un mecanismo que permite simplificar la interacción con objetos y clases, ocultando detalles complejos de implementación. Esto ayuda a reducir la complejidad del código y a aumentar la eficiencia del programa. 
+ ### 4. <ins>Abstracción</ins>: Simplificar objetos complejos ocultando detalles innecesarios. Es un mecanismo que permite simplificar la interacción con objetos y clases, ocultando detalles complejos de implementación. Esto ayuda a reducir la complejidad del código y a aumentar la eficiencia del programa. 
 
         class Reproductor {
           #formato; // Declaración de propiedad privada (oculta detalles internos)
@@ -750,11 +752,11 @@ El polimorfismo en este ejemplo de ***Duck Typing*** está presente en el hecho 
          / "Cargando archivo..." → "Reproduciendo MP3..."
          // mp3.#formato; // Error: propiedad privada.
    
-  ###### Abstracción: El <code>#formato</code> es privado. Desde fuera, otros códigos no saben ni necesitan saber qué formato usa internamente el reproductor.
-  ###### Abstracción: El constructor recibe el <code>formato</code>, pero no expone cómo se almacena. El usuario de la clase solo proporciona el dato, no ve la implementación.
-  ###### Abstracción: El método <code>reproducir()</code> es la interfaz pública. Quien use la clase solo ve esto. Oculta los pasos internos (como <code>#cargarArchivo()</code>) y muestra un mensaje simple ("Reproduciendo...").
-  ###### Abstracción: El usuario no sabe que <code>#cargarArchivo()</code> existe. Es un detalle técnico interno. Si luego se cambia cómo se carga el archivo, el código que usa <code>reproducir()</code> no se entera.
-  ###### Abstracción: Solo vemos <code>reproducir()</code>. No necesitamos saber que internamente se llama a <code>#cargarArchivo()</code> o que el formato se guarda en <code>#formato</code>.
+    **Abstracción**: El <code>#formato</code> es privado. Desde fuera, otros códigos no saben ni necesitan saber qué formato usa internamente el reproductor.
+    **Abstracción**: El constructor recibe el <code>formato</code>, pero no expone cómo se almacena. El usuario de la clase solo proporciona el dato, no ve la implementación.
+    **Abstracción**: El método <code>reproducir()</code> es la interfaz pública. Quien use la clase solo ve esto. Oculta los pasos internos (como <code>#cargarArchivo()</code>) y muestra un mensaje simple ("Reproduciendo...").
+    **Abstracción**: El usuario no sabe que <code>#cargarArchivo()</code> existe. Es un detalle técnico interno. Si luego se cambia cómo se carga el archivo, el código que usa <code>reproducir()</code> no se entera.
+   **Abstracción**: Solo vemos <code>reproducir()</code>. No necesitamos saber que internamente se llama a <code>#cargarArchivo()</code> o que el formato se guarda en <code>#formato</code>.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
