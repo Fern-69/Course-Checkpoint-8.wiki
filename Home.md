@@ -756,11 +756,11 @@ El polimorfismo en este ejemplo de ***Duck Typing*** está presente en el hecho 
          / "Cargando archivo..." → "Reproduciendo MP3..."
          // mp3.#formato; // Error: propiedad privada.
    
-    **Abstracción**: El <code>#formato</code> es privado. Desde fuera, otros códigos no saben ni necesitan saber qué formato usa internamente el reproductor.
-    **Abstracción**: El constructor recibe el <code>formato</code>, pero no expone cómo se almacena. El usuario de la clase solo proporciona el dato, no ve la implementación.
-    **Abstracción**: El método <code>reproducir()</code> es la interfaz pública. Quien use la clase solo ve esto. Oculta los pasos internos (como <code>#cargarArchivo()</code>) y muestra un mensaje simple ("Reproduciendo...").
-    **Abstracción**: El usuario no sabe que <code>#cargarArchivo()</code> existe. Es un detalle técnico interno. Si luego se cambia cómo se carga el archivo, el código que usa <code>reproducir()</code> no se entera.
-   **Abstracción**: Solo vemos <code>reproducir()</code>. No necesitamos saber que internamente se llama a <code>#cargarArchivo()</code> o que el formato se guarda en <code>#formato</code>.
+    Abstracción: El <code>#formato</code> es privado. Desde fuera, otros códigos no saben ni necesitan saber qué formato usa internamente el reproductor.
+    Abstracción: El constructor recibe el <code>formato</code>, pero no expone cómo se almacena. El usuario de la clase solo proporciona el dato, no ve la implementación.
+    Abstracción: El método <code>reproducir()</code> es la interfaz pública. Quien use la clase solo ve esto. Oculta los pasos internos (como <code>#cargarArchivo()</code>) y muestra un mensaje simple ("Reproduciendo...").
+    Abstracción: El usuario no sabe que <code>#cargarArchivo()</code> existe. Es un detalle técnico interno. Si luego se cambia cómo se carga el archivo, el código que usa <code>reproducir()</code> no se entera.
+    Abstracción: Solo vemos <code>reproducir()</code>. No necesitamos saber que internamente se llama a <code>#cargarArchivo()</code> o que el formato se guarda en <code>#formato</code>.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
