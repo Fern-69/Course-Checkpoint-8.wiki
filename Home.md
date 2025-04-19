@@ -627,7 +627,8 @@ Como resultado, cada instancia (perro1, perro2...) es un objeto independiente co
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 ## Características de las Clases en JavaScript
-  ### 1. <ins>**Encapsulación**</ins>: Es la agrupación de datos y funciones en un componente, como una clase, y el control de su acceso. Esto permite ocultar los detalles internos de un objeto y exponer solo lo que es necesario para el resto del sistema.
+  ### 1. <ins>**Encapsulación**</ins>: 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Es la agrupación de datos y funciones en un componente, como una clase, y el control de su acceso. Esto permite ocultar los detalles internos de un objeto y exponer solo lo que es necesario para el resto del sistema.
   JavaScript Usa <code>#</code> para propiedades/métodos privados.
 
     class CuentaBancaria {
@@ -655,7 +656,8 @@ Como resultado, cada instancia (perro1, perro2...) es un objeto independiente co
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-  ### 2. <ins>**Herencia**</ins>: Es un mecanismo que permite reutilizar código al transmitir características de una clase a otra. Esto facilita la creación de clases más organizadas y jerárquicas; Es como pasar características de padres (Clase Padre o Base) a hijos (Clase Hija o Heredera).
+  ### 2. <ins>**Herencia**</ins>: 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Es un mecanismo que permite reutilizar código al transmitir características de una clase a otra. Esto facilita la creación de clases más organizadas y jerárquicas; Es como pasar características de padres (Clase Padre o Base) a hijos (Clase Hija o Heredera).
    Se usa <code>extends</code> para heredar y <code>super()</code> para llamar al constructor padre.
 
     class Vehiculo {
@@ -691,7 +693,8 @@ Como resultado, cada instancia (perro1, perro2...) es un objeto independiente co
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
- ### 3. <ins>Polimorfismo</ins>: (Significa "muchas formas") Es la capacidad de un objeto de comportarse de manera diferente según el contexto, es decir, según cómo se le use. Esto se logra mediante la sobrescritura de métodos (Una clase hija redefine un método de la clase padre), y con interfaces comunes (Distintas clases implementan métodos con el mismo nombre pero diferente comportamiento.
+ ### 3. <ins>Polimorfismo</ins>: 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Significa "muchas formas") Es la capacidad de un objeto de comportarse de manera diferente según el contexto, es decir, según cómo se le use. Esto se logra mediante la sobrescritura de métodos (Una clase hija redefine un método de la clase padre), y con interfaces comunes (Distintas clases implementan métodos con el mismo nombre pero diferente comportamiento.
  🦆 ***"Duck Typing", "Si camina como un pato, nada como un pato y hace 'cuac' como un pato, entonces es un pato"***: No importa el tipo de objeto, sino que tenga los métodos o propiedades que necesitamos.
 
           class Pajaro {
@@ -730,7 +733,8 @@ El polimorfismo en este ejemplo de ***Duck Typing*** está presente en el hecho 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
- ### 4. <ins>Abstracción</ins>: Simplificar objetos complejos ocultando detalles innecesarios. Es un mecanismo que permite simplificar la interacción con objetos y clases, ocultando detalles complejos de implementación. Esto ayuda a reducir la complejidad del código y a aumentar la eficiencia del programa. 
+ ### 4. <ins>Abstracción</ins>:
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Simplificar objetos complejos ocultando detalles innecesarios. Es un mecanismo que permite simplificar la interacción con objetos y clases, ocultando detalles complejos de implementación. Esto ayuda a reducir la complejidad del código y a aumentar la eficiencia del programa. 
 
         class Reproductor {
           #formato; // Declaración de propiedad privada (oculta detalles internos)
