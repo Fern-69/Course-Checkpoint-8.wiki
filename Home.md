@@ -550,10 +550,217 @@ ________________________________________________________________________________
  
 # ¿Qué es la programación orientada a objetos?
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;La **Programación Orientada a Objetos** **(POO)** es un estilo de programación que organiza el código en "objetos" que representan cosas del mundo real. Cada objeto tiene: ***Propiedades*** (datos y atributos, como nombre o color), y ***métodos*** (acciones y comportamientos , como caminar o guardar datos).Su objetivo es organizar el código de manera más modular, reutilizable y escalable.
+Un gato puede ser un objeto con propiedades (nombre: "Félix", color: "blanco", edad: 2), y con métodos: maullar(), dormir(), comer().
+
+    // Objeto "gato"
+    const gato = {
+          // Propiedades (datos)
+          nombre: "Félix",
+          color: "blanco",
+          edad: 2,
+
+    // Métodos (acciones)
+      maullar() {
+          console.log("¡Miau!");
+      },
+      comer(comida) {
+          console.log(`${this.nombre} está comiendo ${comida}`);
+      }
+    };
+
+    // Usamos el objeto:
+    console.log(gato.nombre); 
+    gato.maullar(); 
+    gato.comer("pescado"); 
+    //Salida: Félix
+              ¡Miau!
+              Félix está comiendo pescado
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+## Las clases en JavaScript: 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Las clases en JavaScript son ***plantillas*** para crear objetos con propiedades y métodos similares. Son una forma más clara y organizada de trabajar con la **programación orientada a objetos (POO)**.
+Por ejemplo, si queremos crear muchos perro (objetos), usamos una <code>class</code> (plantilla):
+
+     class Perro {
+     // Constructor (inicializa el objeto con unas propiedades que serán iguales para todos)
+       constructor(nombre, color, edad) {
+           this.nombre = nombre;
+           this.color = color;
+           this.edad = edad;
+       }
+
+     // Métodos (Se les otorga unos métodos a los objetos creados que comparten entre ellos)
+       ladrar() {
+           console.log("¡Guau!");
+       }
+     }
+
+     // Creamos instancias (objetos) de la clase "Perro"
+     const perro1 = new Perro("Thor", "marrón", 2);
+     const perro2 = new Perro("Max", "blanco", 1);
+     const perro3 = new Perro("Rocky", "negro", 3);
+
+     perro1.ladrar(); // "¡Guau!"
+     console.log(perro1); 
+     console.log(perro2); 
+     console.log(perro3); 
+     //Salida: { nombre: 'Thor', color: 'marrón', edad: 2 }
+               { nombre: 'Max', color: 'blanco', edad: 1 }
+               { nombre: 'Rocky', color: 'negro', edad: 3 }
 
 
+ Partes de la **Clase** ***Perro*** del ejemplo:
+  - constructor(): Función especial que se ejecuta al crear un objeto, e inicializa las propiedades.
+  - Propiedades: Variables asociadas a los objetos (por ejemplo, <code>this.nombre</code>).
+  - Métodos: Funciones del objeto (ej: saludar()).
+  - Instancias (objetos) de la clase (Perro):  <code>const perro1 = new Perro("Thor", "marrón", 2);</code> 
+    - <code>new Perro(...)</code> Crea un nuevo objeto vacío {}.
+    - Ejecuta el constructor con los argumentos que se le han pasado ("Thor", "marrón", etc.).
+    - Retorna el objeto creado (que se guarda en perro1, perro2, etc.).
+Como resultado, cada instancia (perro1, perro2...) es un objeto independiente con sus propias propiedades y métodos compartidos:
 
+>Instanciar = Crear un objeto a partir de una clase.
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+## Características de las Clases en JavaScript
+  1. <ins>**Encapsulación**</ins>: Es la agrupación de datos y funciones en un componente, como una clase, y el control de su acceso. Esto permite ocultar los detalles internos de un objeto y exponer solo lo que es necesario para el resto del sistema.
+  JavaScript Usa <code>#</code> para propiedades/métodos privados.
+
+    class CuentaBancaria {
+        #saldo;  // Propiedad privada (declarada aquí)
+
+        constructor(saldoInicial) {
+            this.#saldo = saldoInicial; //Inicialización en el constructor
+        }
+
+        // Método público para leer el saldo
+        getSaldo() {
+            return this.#saldo;
+        }
+    }
+
+    const cuenta = new CuentaBancaria(100);
+    console.log(cuenta.getSaldo()); // 100. Vía método puúblico
+    // console.log(cuenta.#saldo); // *SyntaxError: Private field '#saldo' must be declared in an enclosing class*. ¡Error! No se puede acceder directamente.
+
+ Basta con declarar <code>#saldo</code> al inicio de la clase (sin asignarle valor todavía), para indicarle a JavaScript que "Esta propiedad es privada y 
+ solo se puede acceder desde dentro de la clase".
+ Para leer o modificar <code>#saldo</code> desde fuera, necesitas métodos públicos como getSaldo().
+ La **encapsulación** previene el acceso no autorizado, evitando errores inadvertidos al manipular datos. Controla cómo se accede y se modifica la 
+ información.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+  2. <ins>**Herencia**</ins>: Es un mecanismo que permite reutilizar código al transmitir características de una clase a otra. Esto facilita la creación de clases más organizadas y jerárquicas; Es como pasar características de padres (Clase Padre o Base) a hijos (Clase Hija o Heredera).
+   Se usa <code>extends</code> para heredar y <code>super()</code> para llamar al constructor padre.
+
+    class Vehiculo {
+      constructor(marca, modelo, color) {
+          this.marca = marca;
+          this.modelo = modelo;
+          this.color = color;
+      }
+      arrancar() {
+          console.log("Motor en marcha");
+      }
+    }
+    // Se define una clase ***Vehiculo*** que tiene tres atributos (marca, modelo, color), y un método (arrancar())
+
+    class Coche extends Vehiculo {  // Hereda de Vehiculo
+      constructor (marca, modelo, color, km) {
+          super(marca, modelo, color);  // Llama al constructor del padre (Vehiculo)
+          this.km = km;
+      }
+      puertas() {
+          console.log("Puertas abiertas");
+      }
+    }
+    // Se define una clase ***Coche*** que tiene tres atributos **heredados** de la clase padre ***Vehiculo***; conn un atributo porpio (km), y un método propio (puertas())
+
+    const miCoche = new Coche("Seat", "Ibiza", "Rojo", 50000);
+    //Se instancia, se crea, un objeto (miCoche) con unos atributos y unos métodos (heredados y propios); y se le pasan unos valores a esos atributos.
+
+    miCoche.arrancar();        // "Puertas abiertas" (método heredado de Vehículo)
+    miCoche.puertas();         // "Motor en marcha" (método propio de Coche)
+    console.log(miCoche);      // "Coche { marca: 'Seat', modelo: 'Ibiza', color: 'Rojo', km: 50000 }" (Atributos completos, heredados y propio)
+    console.log(miCoche.km);   // 50000 (atributo propio de Coche)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+ 3. <ins>Polimorfismo</ins>: (Significa "muchas formas") Es la capacidad de un objeto de comportarse de manera diferente según el contexto, es decir, según cómo se le use. Esto se logra mediante la sobrescritura de métodos (Una clase hija redefine un método de la clase padre), y con interfaces comunes (Distintas clases implementan métodos con el mismo nombre pero diferente comportamiento.
+ 🦆 ***"Duck Typing", "Si camina como un pato, nada como un pato y hace 'cuac' como un pato, entonces es un pato"***: No importa el tipo de objeto, sino que tenga los métodos o propiedades que necesitamos.
+
+          class Pajaro {
+            hacerSonido() {
+              return "¡Pío pío!";
+            }
+          }
+
+          class Telefono {
+            hacerSonido() {
+              return "¡Ring ring!";
+            }
+          }
+          // Función que aplica Duck Typing
+          function reproducirSonido(objeto) {
+            if (objeto.hacerSonido && typeof objeto.hacerSonido === 'function') {
+              console.log(objeto.hacerSonido());
+            } else {
+              console.log("Este objeto no hace sonidos.");
+            }
+          }
+          // Instancias de las clases
+          const miPajaro = new Pajaro();
+          const miTelefono = new Telefono();
+          // ¡Todas funcionan!
+          reproducirSonido(miPajaro);    // "¡Pío pío!"
+          reproducirSonido(miTelefono);  // "¡Ring ring!"
+          reproducirSonido({});          // "Este objeto no hace sonidos."
+
+  ###### Mismo método, diferentes implementaciones. Cada clase (Pajaro, Telefono) tiene su propia implementación de <code>.hacerSonido()</code>. Un mismo nombre de método (<code>hacerSonido</code>) produce resultados distintos según la clase.
+  ###### La función <code>reproducirSonido</code> es polimórfica. Acepta cualquier objeto que tenga el método <code>.hacerSonido()</code>, sin importar su tipo.
+
+El polimorfismo en este ejemplo de ***Duck Typing*** está presente en el hecho de que diferentes clases (objetos) responden al mismo método <code>hacerSonido()</code> de manera distinta, sin necesidad de herencia compartida. Es un polimorfismo basado en comportamiento en lugar de herencia clásica. 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+ 4. <ins>Abstracción</ins>: Simplificar objetos complejos ocultando detalles innecesarios. Es un mecanismo que permite simplificar la interacción con objetos y clases, ocultando detalles complejos de implementación. Esto ayuda a reducir la complejidad del código y a aumentar la eficiencia del programa. 
+
+        class Reproductor {
+          #formato; // Declaración de propiedad privada (oculta detalles internos)
+
+          constructor(formato) {
+            this.#formato = formato; // Asignación interna del valor
+          }
+
+          reproducir() { // Método público (interfaz simplificada)
+            this.#cargarArchivo();
+            console.log(`Reproduciendo ${this.#formato}...`);
+          }
+          #cargarArchivo() { // Método privado (implementación oculta)
+          console.log("Cargando archivo...");
+          }
+         }
+         const mp3 = new Reproductor("MP3");
+         mp3.reproducir(); 
+         / "Cargando archivo..." → "Reproduciendo MP3..."
+         // mp3.#formato; // Error: propiedad privada.
+   
+  ###### Abstracción: El <code>#formato</code> es privado. Desde fuera, otros códigos no saben ni necesitan saber qué formato usa internamente el reproductor.
+  ###### Abstracción: El constructor recibe el <code>formato</code>, pero no expone cómo se almacena. El usuario de la clase solo proporciona el dato, no ve la implementación.
+  ###### Abstracción: El método <code>reproducir()</code> es la interfaz pública. Quien use la clase solo ve esto. Oculta los pasos internos (como <code>#cargarArchivo()</code>) y muestra un mensaje simple ("Reproduciendo...").
+  ###### Abstracción: El usuario no sabe que <code>#cargarArchivo()</code> existe. Es un detalle técnico interno. Si luego se cambia cómo se carga el archivo, el código que usa <code>reproducir()</code> no se entera.
+  ###### Abstracción: Solo vemos <code>reproducir()</code>. No necesitamos saber que internamente se llama a <code>#cargarArchivo()</code> o que el formato se guarda en <code>#formato</code>.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+📜 En conclusión, JavaScript organiza el código en objetos (con propiedades y métodos) para modelar entidades del mundo real. Aunque JavaScript usa prototipos (no clases tradicionales), desde (ES6) 2015 tiene sintaxis similar a otros lenguajes (como class, extends). Es esencial entender prototipos, class, herencia y encapsulación para escribir código limpio y escalable.
+
+![objetos](https://github.com/user-attachments/assets/da9bc3d3-7c4c-4a61-9d49-a88f92896935) Para más información sobre la programación orientada a objetos (POO) en JavaScript: https://www.w3schools.com/js/js_objects.asp
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 _________________________________________________________________________________________________________________________________________________________
