@@ -106,10 +106,10 @@ ________________________________________________________________________________
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-
 <div style="display: flex; align-items: flex-start; gap: 20px; margin: 20px 0;">
   <div style="flex: 1;">
-    <img src="https://github.com/Fern-69/Course-Checkpoint-8/raw/main/constantes3.png" alt="Tabla comparativa" style="max-width: 100%; height: auto;">
+
+![constantes3](https://github.com/user-attachments/assets/85565a45-447c-4625-94f5-86c3bcdc9edf)
   </div>
   
   <div style="flex: 1;">
