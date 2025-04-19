@@ -775,23 +775,129 @@ ________________________________________________________________________________
 
 # ¿Qué es una promesa en JS?
 
+# ¿Qué es una promesa en JS?
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **Promesa** (*Promise*) en JavaScript es un objeto que representa la finalización (éxito o fracaso) de una operación asíncrona y su resultado. Es la forma moderna de manejar operaciones asíncronas (como llamadas a APIs, lectura de archivos, etc.) de manera más limpia y legible que los callbacks tradicionales.
 
+Una Promesa puede tener 3 estados posibles:
+- **pending** (pendiente): Estado inicial (la operación no ha terminado).
+- **fulfilled** (cumplida): La operación se completó con éxito.
+ **rejected** (rechazada): La operación falló.
 
+## La Sintaxis Básica de una **Promesa**:
 
+    const miPromesa = new Promise((resolve, reject) => {
+      // Lógica asíncrona (ej: llamada a API, setTimeout, etc.)
+      const exito = true; // Simulamos si la operación tuvo éxito
 
+      if (exito) {
+        resolve("¡Operación exitosa!"); // La promesa se cumple
+      } else {
+        reject("Algo salió mal"); // La promesa se rechaza
+      }
+    });
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+## Métodos <code>.then()</code> y <code>.catch()</code> en **Promesa**
+las Promesas se procesan sus resultados usando los métodos <code>.then()</code> y <code>.catch()</code>. Estos métodos permiten manejar el éxito (*resolve*) o el fracaso (*reject*) de una operación asíncrona.
 
+    miPromesa
+      .then((resultado) => {
+        console.log(resultado); // "¡Operación exitosa!"
+      })
+      .catch((error) => {
+        console.error(error); // "Algo salió mal" (si reject fue llamado)
+      });
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
+Como ejemplo práctico de simular una llamada a API:
 
+    function fetchData() {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          const datos = { id: 1, nombre: "Ejemplo" };
+          resolve(datos); // Simula una respuesta exitosa después de 2 segundos
+          // reject("Error 404"); // Para simular un error
+        }, 2000);
+      });
+    }
 
+    fetchData()
+      .then((datos) => console.log("Datos recibidos:", datos))
+      .catch((error) => console.log("Error:", error));
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
+Con el método <code>.then()</code>. se pueden concatenar múltiples operaciones:
 
+    fetchData()
+      .then((datos) => procesarDatos(datos))
+      .then((datosProcesados) => guardarDatos(datosProcesados))
+      .catch((error) => console.error(error));
 
+Manejo centralizado de errores: Un solo .catch() para múltiples .then().
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
+## Palabras clave ***async/await*** alternativas a la promesa:
+Se pueden usar ***async/await*** para trabajar con promesas de forma más secuencial:
+
+    async function obtenerDatos() {
+      try {
+        const datos = await fetchData(); // Espera a que la promesa se resuelva
+        console.log("Datos:", datos);
+      } catch (error) {
+        console.error("Error:", error);
+      }
+    }
+
+    obtenerDatos();
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+## Métodos Útiles de Promesas: <code>Promise.all()</code> y <code>Promise.race()</code>
+
+<code>Promise.all()</code> ejecuta múltiples promesas en paralelo y espera a que todas se resuelvan.
+
+    Promise.all([promesa1, promesa2]).then((resultados) => {
+      console.log(resultados); // Array con los resultados
+    });
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+<code>Promise.race()</code> es una función que recibe un array de promesas y devuelve una nueva promesa que se resuelve o rechaza tan pronto como la primera promesa del array se resuelva o rechace. Es útil para escenarios donde quieres responder a la primera tarea asíncrona que termine, sin importar si fue exitosa o fallida.
+
+    // Promesa 1: Resuelve después de 1 segundo
+    const promesa1 = new Promise((resolve) => {
+      setTimeout(() => resolve("¡Promesa 1 ganó!"), 1000);
+    });
+
+    // Promesa 2: Resuelve después de 2 segundos
+    const promesa2 = new Promise((resolve) => {
+      setTimeout(() => resolve("¡Promesa 2 ganó!"), 2000);
+    });
+
+    // Promesa 3: Rechaza después de 0.5 segundos
+    const promesa3 = new Promise((_, reject) => {
+      setTimeout(() => reject("¡Promesa 3 falló!"), 500);
+    });
+
+    // Carrera: Gana la que termine primero (en este caso, promesa3)
+    Promise.race([promesa1, promesa2, promesa3])
+      .then((resultado) => {
+        console.log("Ganador:", resultado); // Nunca se ejecuta (porque promesa3 rechaza)
+      })
+      .catch((error) => {
+        console.error("Error:", error); // "Error: ¡Promesa 3 falló!" (la más rápida)
+      });
+
+    // Salida: Error: ¡Promesa 3 falló!
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+Como conclusión, una Promesa en JavaScript es un objeto utilizado para manejar operaciones asíncronas, siendo una alternativa moderna a los callbacks. También es la base para su alternativa con ***async/await***.
 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
