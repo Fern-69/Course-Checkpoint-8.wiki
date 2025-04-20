@@ -781,7 +781,7 @@ ________________________________________________________________________________
 Una Promesa puede tener 3 estados posibles:
 - **pending** (pendiente): Estado inicial (la operación no ha terminado).
 - **fulfilled** (cumplida): La operación se completó con éxito.
- **rejected** (rechazada): La operación falló.
+- **rejected** (rechazada): La operación falló.
 
 ## La Sintaxis Básica de una **Promesa**:
 
