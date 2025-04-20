@@ -775,8 +775,6 @@ ________________________________________________________________________________
 
 # ¿Qué es una promesa en JS?
 
-# ¿Qué es una promesa en JS?
-
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **Promesa** (*Promise*) en JavaScript es un objeto que representa la finalización (éxito o fracaso) de una operación asíncrona y su resultado. Es la forma moderna de manejar operaciones asíncronas (como llamadas a APIs, lectura de archivos, etc.) de manera más limpia y legible que los callbacks tradicionales.
 
