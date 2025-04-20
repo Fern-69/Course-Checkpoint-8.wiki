@@ -533,28 +533,19 @@ El **operador de extensión**, copia *arrays/objetos* sin modificar el original 
         //Salida: ["H", "o", "l", "a"]
         Itera sobre <code>saludo</code
 
-
-<html>
-<body>
-<!--StartFragment-->
-Caso de Uso | Descripción | Ejemplo
--- | -- | --
-Copiar arrays | Crea una copia superficial de un array. | const copia = [...original];
-Concatenar arrays | Combina múltiples arrays en uno nuevo. | const combinado = [...arr1, ...arr2];
-Pasar argumentos | Convierte un array en argumentos individuales de una función. | funcion(...arrayArgs);
-Copiar objetos | Crea una copia superficial de un objeto (desde ES2018). | const copiaObj = {...original};
-Fusionar objetos | Combina propiedades de múltiples objetos (propiedades repetidas se sobrescriben). | const merged = {...obj1, ...obj2};
-Strings a arrays | Convierte un string en un array de caracteres. | const chars = [...'Hola']; → ['H', 'o', 'l', 'a']
-NodeList a array | Transforma una NodeList (como document.querySelectorAll) en un array. | const nodesArray = [...document.querySelectorAll('div')];
-Valores iterables | Funciona con cualquier iterable (Map, Set, etc.). | const arrayFromSet = [...new Set([1, 2, 2])]; → [1, 2]
-
-<!--EndFragment-->
-</body>
-</html>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 
-
-
+|Caso de Uso | Descripción | Ejemplo|
+|----------- |-------------|--------|
+|Copiar arrays | Crea una copia superficial de un array. | const copia = [...original];|
+|Concatenar arrays | Combina múltiples arrays en uno nuevo. | const combinado = [...arr1, ...arr2];|
+|Pasar argumentos | Convierte un array en argumentos individuales de una función. | funcion(...arrayArgs);|
+|Copiar objetos | Crea una copia superficial de un objeto (desde ES2018). | const copiaObj = {...original};|
+|Fusionar objetos | Combina propiedades de múltiples objetos (propiedades repetidas se sobrescriben). | const merged = {...obj1, ...obj2};|
+|Strings a arrays | Convierte un string en un array de caracteres. | const chars = [...'Hola']; → ['H', 'o', 'l', 'a']|
+|NodeList a array | Transforma una NodeList (como document.querySelectorAll) en un array. | const nodesArray = [...document.querySelectorAll('div')];|
+|Valores iterables | Funciona con cualquier iterable (Map, Set, etc.). | const arrayFromSet = [...new Set([1, 2, 2])]; → [1, 2]|
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
