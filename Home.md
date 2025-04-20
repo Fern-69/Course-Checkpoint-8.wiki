@@ -171,7 +171,7 @@ ________________________________________________________________________________
  
 # ¿Qué es una función de flecha?
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** (*arrow function*) es una forma simplificada de escribir funciones. Tiene diferencias clave con las funciones tradicionales, especialmente en su sintaxis y comportamiento con <code>this</code>.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** <code>**=>**</code> (*arrow function*) es una forma simplificada de escribir funciones. Tiene diferencias clave con las funciones tradicionales, especialmente en su sintaxis y comportamiento con <code>this</code>.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 ## <ins>Su sintaxis básica es</ins>:
