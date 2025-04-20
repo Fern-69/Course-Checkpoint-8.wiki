@@ -797,7 +797,7 @@ Una Promesa puede tener 3 estados posibles:
     });
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-## Métodos <code>.then()</code> y <code>.catch()</code> en **Promesa**
+## Métodos <code>.then()</code> y <code>.catch()</code> en una **Promesa**
 las Promesas se procesan sus resultados usando los métodos <code>.then()</code> y <code>.catch()</code>. Estos métodos permiten manejar el éxito (*resolve*) o el fracaso (*reject*) de una operación asíncrona.
 
     miPromesa
@@ -810,7 +810,7 @@ las Promesas se procesan sus resultados usando los métodos <code>.then()</code>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-Como ejemplo práctico de simular una llamada a API:
+Como ejemplo práctico simulamos una llamada a API:
 
     function fetchData() {
       return new Promise((resolve, reject) => {
@@ -830,12 +830,30 @@ Como ejemplo práctico de simular una llamada a API:
 
 Con el método <code>.then()</code>. se pueden concatenar múltiples operaciones:
 
-    fetchData()
-      .then((datos) => procesarDatos(datos))
-      .then((datosProcesados) => guardarDatos(datosProcesados))
-      .catch((error) => console.error(error));
+           / Primero define la función procesarDatos
+        function procesarDatos(datos) {
+          //Aquí va tu lógica para procesar los datos
+          console.log("Procesando datos..."); //Salida: Procesando datos...
+          return datos; // Devuelve los datos procesados
+        }
 
-Manejo centralizado de errores: Un solo .catch() para múltiples .then().
+        function fetchData() {
+          // Simulación de una función que obtiene datos
+          return Promise.resolve({id: 4, nombre: "Operario"});
+        }
+  
+        function guardarDatos(datos) {
+          // Lógica para guardar los datos
+          console.log("Guardando datos:", datos); // Salida: Guardando datos: { id: 4, nombre: 'Operario' }
+          return Promise.resolve(); 
+        }
+
+        fetchData()
+       .then((datos) => procesarDatos(datos))
+       .then((datosProcesados) => guardarDatos(datosProcesados))
+       .catch((error) => console.error(error));
+
+Manejo centralizado de errores: Un solo <code>.catch()</code> para múltiples <code>.then()</code>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
@@ -859,7 +877,7 @@ Se pueden usar ***async/await*** para trabajar con promesas de forma más secuen
 
 <code>Promise.all()</code> ejecuta múltiples promesas en paralelo y espera a que todas se resuelvan.
 
-    Promise.all([promesa1, promesa2]).then((resultados) => {
+    Promise.all([promesa1, promesa2, promesa3]).then((resultados) => {
       console.log(resultados); // Array con los resultados
     });
 
@@ -895,8 +913,13 @@ Se pueden usar ***async/await*** para trabajar con promesas de forma más secuen
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-Como conclusión, una Promesa en JavaScript es un objeto utilizado para manejar operaciones asíncronas, siendo una alternativa moderna a los callbacks. También es la base para su alternativa con ***async/await***.
+📜 Como conclusión, una Promesa en JavaScript es un objeto utilizado para manejar operaciones asíncronas, siendo una alternativa moderna a los callbacks. También es la base para su alternativa con ***async/await***.
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+
+![promesa](https://github.com/user-attachments/assets/9f205734-882c-44a7-be94-8c4f7e76554a) Para más información sobre la programación orientada a objetos (POO) en JavaScript: https://www.w3schools.com/js/js_promise.asp
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 _________________________________________________________________________________________________________________________________________________________
