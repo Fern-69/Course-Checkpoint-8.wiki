@@ -963,13 +963,15 @@ ________________________________________________________________________________
 
 ## 1. ***async***: Declara una función asíncrona.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Convierte una función en una función asíncrona, que siempre devuelve una *Promise*. Permite usar ***await*** dentro de ella.
+
+Convierte una función en una función asíncrona, que siempre devuelve una *Promise*. Permite usar ***await*** dentro de ella.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 ## 2. await: Pausa la ejecución hasta que una promesa se resuelva.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Detiene la ejecución de la función <code>async</code>< hasta que la *Promise* se cumpla (o falle). Solo funciona dentro de funciones <code>async</code>. Evita el anidamiento excesivo de <code>.then()</code> y <ode>.catch()</code>
+Detiene la ejecución de la función <code>async</code>< hasta que la *Promise* se cumpla (o falle). Solo funciona dentro de funciones <code>async</code>. Evita el anidamiento excesivo de <code>.then()</code> y <ode>.catch()</code>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
@@ -980,9 +982,13 @@ ________________________________________________________________________________
         return usuario;
       }
 
+
 **<code>await>/code>** no bloquea el hilo principal, solo pausa la función <code>async</code>, no toda la aplicación.
+
 **<code>await>/code>** no se puede usar en funciones normales, requiere una función <code>async>/code>
+
 **<code>await>/code>** solo funciona con promesas. Si la usamos con algo que no sea una *Promise*, lo convertirá en una promesa resuelta.
+
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
@@ -998,7 +1004,7 @@ Comparación de uso con Promesas:
           .catch(error => console.error(error));
       }
 
-<insCon <code>async</code>/<code>await</code></ins>:
+<ins>Con <code>async</code>/<code>await</code></ins>:
 
       async function cargarDatos() {
         try {
@@ -1017,8 +1023,8 @@ Se pueden usa siempre que trabajemos con operaciones asíncronas: APIs, bases de
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-![esperar](https://github.com/user-attachments/assets/a6bcb02d-62e5-4765-a0ef-5537ed89b494)
 
+![esperar (1)](https://github.com/user-attachments/assets/6fc422ea-d886-46a7-b11a-b9d3800166ec)
 
 Para más información sobre async y await en JavaScript: https://www.w3schools.com/js/js_async.asp
 
