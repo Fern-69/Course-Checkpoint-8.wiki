@@ -498,9 +498,10 @@ El **operador de extensión**, copia *arrays/objetos* sin modificar el original 
         console.log(original);
         //Salida *copia*: [1, 2, 3]
         //Salida *original*: [1, 2, 3, 4]
-        Con <code>[...original]</code> se crea un nuevo array idéntico que no afecta a <code>original</code>. 
-        <code>.push(4)</code> añade un nuevo elemnto (4) al original. En la salida vemos que <code>copia</code> es una copia de <code>original</code>, y 
-        una vez que añadimos un nuevo elemento a <code>original</code>, este sí varía.
+
+   Con <code>[...original]</code> se crea un nuevo array idéntico que no afecta a <code>original</code>. 
+   <code>.push(4)</code> añade un nuevo elemnto (4) al original. En la salida vemos que <code>copia</code> es una copia de <code>original</code>, y 
+   una vez que añadimos un nuevo elemento a <code>original</code>, este sí varía.
 
 ## 2. <ins>Concatenar arrays</ins>
 
@@ -518,7 +519,8 @@ El **operador de extensión**, copia *arrays/objetos* sin modificar el original 
         const numeros = [5, 10, 15];
         console.log(sumar(...numeros)); // 
         //Salida: 30 
-        Con <code>sumar(...numeros)</code> la función suma todos los elementos como argumentos.
+
+   Con <code>sumar(...numeros)</code> la función suma todos los elementos como argumentos.
 
 ## 4. <ins>Copiar y combinar objetos</ins>
 
@@ -527,7 +529,8 @@ El **operador de extensión**, copia *arrays/objetos* sin modificar el original 
 
         console.log(detalles); 
         //Salida: { pais: "México", nombre: "Ana", edad: 25 }
-        Combina los elementos de <code>detalles</code> con los de <code>usuario</code> y los añade a <code>detalles</code>.
+
+  Combina los elementos de <code>detalles</code> con los de <code>usuario</code> y los añade a <code>detalles</code>.
 
 ## 5. <ins>Convertir un string en array</ins>
 
@@ -535,7 +538,8 @@ El **operador de extensión**, copia *arrays/objetos* sin modificar el original 
         const letras = [...saludo];
         console.log(letras); 
         //Salida: ["H", "o", "l", "a"]
-        Itera sobre <code>saludo</code
+
+   Itera sobre <code>saludo</code
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
@@ -631,14 +635,14 @@ Por ejemplo, si queremos crear muchos perro (objetos), usamos una <code>class</c
 
 
  Partes de la **Clase** ***Perro*** del ejemplo:
-  - constructor(): Función especial que se ejecuta al crear un objeto, e inicializa las propiedades.
+  - <code>Constructor()</code>: Función especial que se ejecuta al crear un objeto, e inicializa las propiedades.
   - Propiedades: Variables asociadas a los objetos (por ejemplo, <code>this.nombre</code>).
-  - Métodos: Funciones del objeto (ej: saludar()).
+  - Métodos: Funciones del objeto (ej: <code>saludar()</code>).
   - Instancias (objetos) de la clase (Perro):  <code>const perro1 = new Perro("Thor", "marrón", 2);</code> 
     - <code>new Perro(...)</code> Crea un nuevo objeto vacío {}.
     - Ejecuta el constructor con los argumentos que se le han pasado ("Thor", "marrón", etc.).
-    - Retorna el objeto creado (que se guarda en perro1, perro2, etc.).
-Como resultado, cada instancia (perro1, perro2...) es un objeto independiente con sus propias propiedades y métodos compartidos:
+    - Retorna el objeto creado (que se guarda en <code>perro1</code>, <code>perro2</code>, etc.).
+Como resultado, cada instancia (<code>perro1</code>, <code>perro2</code>...) es un objeto independiente con sus propias propiedades y métodos compartidos:
 
 >Instanciar = Crear un objeto a partir de una clase.
 
@@ -664,7 +668,9 @@ Como resultado, cada instancia (perro1, perro2...) es un objeto independiente co
 
     const cuenta = new CuentaBancaria(100);
     console.log(cuenta.getSaldo()); // 100. Vía método puúblico
-    // console.log(cuenta.#saldo); // *SyntaxError: Private field '#saldo' must be declared in an enclosing class*. ¡Error! No se puede acceder directamente.
+    // console.log(cuenta.#saldo);
+
+ **\*SyntaxError: Private field '#saldo' must be declared in an enclosing class*\**. ¡Error! No se puede acceder directamente.
 
  Basta con declarar <code>#saldo</code> al inicio de la clase (sin asignarle valor todavía), para indicarle a JavaScript que "Esta propiedad es privada y 
  solo se puede acceder desde dentro de la clase".
@@ -688,7 +694,8 @@ Como resultado, cada instancia (perro1, perro2...) es un objeto independiente co
           console.log("Motor en marcha");
       }
     }
-    // Se define una clase ***Vehiculo*** que tiene tres atributos (marca, modelo, color), y un método (arrancar())
+
+  // Se define una clase ***<code>Vehiculo</code>*** que tiene tres atributos (<code>marca, modelo, color</code>), y un método (<code>arrancar()</code>)
 
     class Coche extends Vehiculo {  // Hereda de Vehiculo
       constructor (marca, modelo, color, km) {
@@ -699,10 +706,12 @@ Como resultado, cada instancia (perro1, perro2...) es un objeto independiente co
           console.log("Puertas abiertas");
       }
     }
-    // Se define una clase ***Coche*** que tiene tres atributos **heredados** de la clase padre ***Vehiculo***; conn un atributo porpio (km), y un método propio (puertas())
+
+ // Se define una clase ***Coche*** que tiene tres atributos **heredados** de la clase padre ***<code>Vehiculo</code>***; con un atributo propio (km), y un método propio (<code>puertas()</code>)
 
     const miCoche = new Coche("Seat", "Ibiza", "Rojo", 50000);
-    //Se instancia, se crea, un objeto (miCoche) con unos atributos y unos métodos (heredados y propios); y se le pasan unos valores a esos atributos.
+
+//Se instancia, se crea, un objeto (<code>miCoche</code>) con unos atributos y unos métodos (heredados y propios); y se le pasan unos valores a esos atributos.
 
     miCoche.arrancar();        // "Puertas abiertas" (método heredado de Vehículo)
     miCoche.puertas();         // "Motor en marcha" (método propio de Coche)
@@ -742,10 +751,10 @@ Como resultado, cada instancia (perro1, perro2...) es un objeto independiente co
           reproducirSonido(miTelefono);  // "¡Ring ring!"
           reproducirSonido({});          // "Este objeto no hace sonidos."
 
-   Mismo método, diferentes implementaciones. Cada clase (Pajaro, Telefono) tiene su propia implementación de <code>.hacerSonido()</code>. Un mismo 
-   nombre de método (<code>hacerSonido</code>) produce resultados distintos según la clase.
-   La función <code>reproducirSonido</code> es polimórfica. Acepta cualquier objeto que tenga el método <code>.hacerSonido()</code>, sin importar su 
-   tipo.
+   Mismo método, diferentes implementaciones. Cada clase (<code>Pajaro</code>, <code>Telefono</code>) tiene su propia implementación de 
+   <code>.hacerSonido()</code>. Un mismo nombre de método (<code>hacerSonido</code>) produce resultados distintos según la clase.
+   La función <code>reproducirSonido</code> es <ins>polimórfica</ins>. Acepta cualquier objeto que tenga el método <code>.hacerSonido()</code>, sin 
+   importar su tipo.
 
 El polimorfismo en este ejemplo de ***Duck Typing*** está presente en el hecho de que diferentes clases (objetos) responden al mismo método <code>hacerSonido()</code> de manera distinta, sin necesidad de herencia compartida. Es un polimorfismo basado en comportamiento en lugar de herencia clásica. 
 
@@ -774,15 +783,15 @@ El polimorfismo en este ejemplo de ***Duck Typing*** está presente en el hecho 
          / "Cargando archivo..." → "Reproduciendo MP3..."
          // mp3.#formato; // Error: propiedad privada.
    
-    Abstracción: El <code>#formato</code> es privado. Desde fuera, otros códigos no saben ni necesitan saber qué formato usa internamente el reproductor.
-    Abstracción: El constructor recibe el <code>formato</code>, pero no expone cómo se almacena. El usuario de la clase solo proporciona el dato, no ve la implementación.
-    Abstracción: El método <code>reproducir()</code> es la interfaz pública. Quien use la clase solo ve esto. Oculta los pasos internos (como <code>#cargarArchivo()</code>) y muestra un mensaje simple ("Reproduciendo...").
-    Abstracción: El usuario no sabe que <code>#cargarArchivo()</code> existe. Es un detalle técnico interno. Si luego se cambia cómo se carga el archivo, el código que usa <code>reproducir()</code> no se entera.
-    Abstracción: Solo vemos <code>reproducir()</code>. No necesitamos saber que internamente se llama a <code>#cargarArchivo()</code> o que el formato se guarda en <code>#formato</code>.
+    **Abstracción**: El <code>#formato</code> es privado. Desde fuera, otros códigos no saben ni necesitan saber qué formato usa internamente el reproductor.
+    **Abstracción**: El constructor recibe el <code>formato</code>, pero no expone cómo se almacena. El usuario de la clase solo proporciona el dato, no ve la implementación.
+    **Abstracción**: El método <code>reproducir()</code> es la interfaz pública. Quien use la clase solo ve esto. Oculta los pasos internos (como <code>#cargarArchivo()</code>) y muestra un mensaje simple ("Reproduciendo...").
+    **Abstracción**: El usuario no sabe que <code>#cargarArchivo()</code> existe. Es un detalle técnico interno. Si luego se cambia cómo se carga el archivo, el código que usa <code>reproducir()</code> no se entera.
+    **Abstracción**: Solo vemos <code>reproducir()</code>. No necesitamos saber que internamente se llama a <code>#cargarArchivo()</code> o que el formato se guarda en <code>#formato</code>.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-📜 En conclusión, JavaScript organiza el código en objetos (con propiedades y métodos) para modelar entidades del mundo real. Aunque JavaScript usa prototipos (no clases tradicionales), desde (ES6) 2015 tiene sintaxis similar a otros lenguajes (como class, extends). Es esencial entender prototipos, class, herencia y encapsulación para escribir código limpio y escalable.
+📜 En conclusión, JavaScript organiza el código en objetos (con propiedades y métodos) para modelar entidades del mundo real. Aunque JavaScript usa prototipos (no clases tradicionales), desde (actualización ES6) 2015 tiene sintaxis similar a otros lenguajes (como class, extends). Es esencial entender prototipos, class, herencia y encapsulación para escribir código limpio y escalable.
 
 ![objetos](https://github.com/user-attachments/assets/da9bc3d3-7c4c-4a61-9d49-a88f92896935) Para más información sobre la programación orientada a objetos (POO) en JavaScript: https://www.w3schools.com/js/js_objects.asp
 
@@ -794,7 +803,7 @@ ________________________________________________________________________________
 # ¿Qué es una promesa en JS?
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **Promesa** (*Promise*) en JavaScript es un objeto que representa la finalización (éxito o fracaso) de una operación asíncrona y su resultado. Es la forma moderna de manejar operaciones asíncronas (como llamadas a APIs, lectura de archivos, etc.) de manera más limpia y legible que los callbacks tradicionales.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **Promesa** (*Promise*) en JavaScript es un objeto que representa la finalización (éxito o fracaso) de una operación asíncrona y su resultado. Es la forma moderna de manejar <ins>operaciones asíncronas</ins> (como llamadas a APIs, lectura de archivos, etc.) de manera más limpia y legible que los callbacks tradicionales.
 
 Una Promesa puede tener 3 estados posibles:
 - **pending** (pendiente): Estado inicial (la operación no ha terminado).
@@ -946,5 +955,70 @@ ________________________________________________________________________________
  
 # ¿Qué hacen async y await por nosotros?
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
+***async y await*** son características clave para manejar operaciones asíncronas (como llamadas a APIs, lectura de archivos, tiempos de espera, etc.) de manera más clara y legible, simplificando el uso de promesas (*Promise*).
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+## 1. ***async***: Declara una función asíncrona.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Convierte una función en una función asíncrona, que siempre devuelve una *Promise*. Permite usar ***await*** dentro de ella.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+## 2. await: Pausa la ejecución hasta que una promesa se resuelva.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Detiene la ejecución de la función <code>async</code>< hasta que la *Promise* se cumpla (o falle). Solo funciona dentro de funciones <code>async</code>. Evita el anidamiento excesivo de <code>.then()</code> y <ode>.catch()</code>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+      async function cargarUsuario() {
+        const respuesta = await fetch("https://api.ejemplo.com/usuario"); // await espera a que fetch termine
+        const usuario = await respuesta.json(); // await Espera a convertir la respuesta en JSON
+        console.log(usuario);
+        return usuario;
+      }
+
+**<code>await>/code>** no bloquea el hilo principal, solo pausa la función <code>async</code>, no toda la aplicación.
+**<code>await>/code>** no se puede usar en funciones normales, requiere una función <code>async>/code>
+**<code>await>/code>** solo funciona con promesas. Si la usamos con algo que no sea una *Promise*, lo convertirá en una promesa resuelta.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+Comparación de uso con Promesas:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+<ins>Con <code>.then()</code></ins>:
+
+      function cargarDatos() {
+        fetch("https://api.ejemplo.com/datos")
+          .then(respuesta => respuesta.json())
+          .then(datos => console.log(datos))
+          .catch(error => console.error(error));
+      }
+
+<insCon <code>async</code>/<code>await</code></ins>:
+
+      async function cargarDatos() {
+        try {
+          const respuesta = await fetch("https://api.ejemplo.com/datos");
+          const datos = await respuesta.json();
+          console.log(datos);
+         } catch (error) {
+           console.error(error);
+          }
+      }
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+📜 ***async y await*** hacen más sencillo y legible el código. declara funciones asíncronas (que retornan promesas); combinados se escribe código  asíncrono como si fuera síncrono, evitando callbacks anidados.
+<code>await</code> pausa la ejecución hasta que una promesa se resuelva (éxito o error), por lo que no es necesario especificar un tiempo de espera manualmente.
+Se pueden usa siempre que trabajemos con operaciones asíncronas: APIs, bases de datos, archivos, timers.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+![esperar](https://github.com/user-attachments/assets/a6bcb02d-62e5-4765-a0ef-5537ed89b494)
+
+
+Para más información sobre async y await en JavaScript: https://www.w3schools.com/js/js_async.asp
 
