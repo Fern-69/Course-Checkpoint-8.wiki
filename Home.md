@@ -536,7 +536,7 @@ El **operador de extensión**, copia *arrays/objetos* sin modificar el original 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 
-|Caso de Uso | Descripción | Ejemplo|
+|**Caso de Uso** | **Descripción** | **Ejemplo**|
 |----------- |-------------|--------|
 |Copiar arrays | Crea una copia superficial de un array. | const copia = [...original];|
 |Concatenar arrays | Combina múltiples arrays en uno nuevo. | const combinado = [...arr1, ...arr2];|
