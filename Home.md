@@ -171,7 +171,7 @@ ________________________________________________________________________________
  
 # ¿Qué es una función de flecha?
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** <code>**=>**</code> (*arrow function*) es una forma simplificada de escribir funciones. Tiene diferencias clave con las funciones tradicionales, especialmente en su sintaxis y comportamiento con <code>this</code>.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Una **función de flecha** <code>**=>**</code> (**arrow function**) es una forma simplificada de escribir funciones. Tiene diferencias clave con las funciones tradicionales, especialmente en su sintaxis y comportamiento con <code>this.</code>.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 ## <ins>Su sintaxis básica es</ins>:
@@ -232,9 +232,9 @@ ________________________________________________________________________________
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-- Las **arrow functions** no tienen su propio <code>this</code>. En su lugar, heredan el valor de <code>this</code> del contexto léxico (el ámbito donde fueron definidas). Esto es diferente a las funciones tradicionales, que sí tienen su propio <code>this</code>.
+- Las **arrow functions** no tienen su propio <code>this.</code>. En su lugar, heredan el valor de <code>this.</code> del contexto léxico (el ámbito donde fueron definidas). Esto es diferente a las funciones tradicionales, que sí tienen su propio <code>this.</code>.
 
-   * En este caso, <code>this</code> no es <code>persona</code>, sino el ámbito **global**.
+   * En este caso, <code>this.</code> no es <code>persona</code>, sino el ámbito **global**.
 
          const persona = {
              nombre: "Ana",
@@ -248,7 +248,7 @@ ________________________________________________________________________________
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-   * En este caso, Arrow function hereda el <code>this</code> de "listarMiembros" (que es el objeto equipo, <code>this</code> = <code>equipo</code>)
+   * En este caso, Arrow function hereda el <code>this.</code> de "listarMiembros" (que es el objeto equipo, <code>this.</code> = <code>equipo</code>)
 
          const equipo = {
              nombre: "Los Titanes",
@@ -267,7 +267,7 @@ ________________________________________________________________________________
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-   * En funciones tradicionales, <code>this</code> depende de cómo se llama la función. Si es un método de un objeto, <code>this</code> es el **objeto**.
+   * En funciones tradicionales, <code>this.</code> depende de cómo se llama la función. Si es un método de un objeto, <code>this.</code> es el **objeto**.
   
          const persona = {
              nombre: "Ana",
@@ -277,7 +277,7 @@ ________________________________________________________________________________
          };
          persona.saludar();
           
-   &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;La ejecución de de este código nos da Ana, porque en este caso, <code>this</code> = <code>persona</code>.
+   &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;La ejecución de de este código nos da Ana, porque en este caso, <code>this.</code> = <code>persona</code>.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
@@ -296,11 +296,11 @@ ________________________________________________________________________________
                    Luis - undefined
                    Carlos - undefined
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;La función tradicional pierde el <code>this</code> (<code>this</code> = *undefined*) <code>this.nombre</code> = *undefined*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;La función tradicional pierde el <code>this.</code> (<code>this.</code> = *undefined*) <code>this.nombre</code> = *undefined*
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-📜 En conclusión, usar **arrow functions** cuando haga falta que <code>this</code> sea el del contexto exterior; y funciones tradicionales para métodos o casos donde necesites controlar <code>this</code> . 
+📜 En conclusión, usar **arrow functions** cuando haga falta que <code>this.</code> sea el del contexto exterior; y funciones tradicionales para métodos o casos donde necesites controlar <code>this.</code> . 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 ![images3](https://github.com/user-attachments/assets/d4d9c13c-9019-41a7-b5a7-3709f84808d6) Para más información sobre las **funciones de flecha** en JavaScript:  https://www.w3schools.com/Js/js_arrow_function.asp
@@ -310,10 +310,14 @@ ________________________________________________________________________________
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-# ¿Qué es la deconstrucción de variables?
+# ¿Qué es la deconstrucción (desestructuración) de variables?
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; La Desestructuración (Destructuring) es una sintaxis de JavaScript que permite extraer valores de arrays o propiedades de objetos y asignarlos a variables de manera más concisa y legible.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; La desestructuración (Destructuring) es una sintaxis de JavaScript que permite extraer valores de arrays o propiedades de objetos y asignarlos a variables de manera más concisa y legible.
+>"Desestructuración" frente a "Deconstrucción" en JavaScript: el término correcto y oficial en JavaScript es <ins>"desestructuración"</ins> (En inglés se usa destructuring, y la traducción directa es desestructuración)."Desestructuración" es el término estándar en la documentación de JavaScript (MDN, ECMAScript)."Deconstrucción" es una traducción poco común y puede generar confusión, ya que en programación no se usa formalmente.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
 ## 1. <ins>Desestructuración de Arrays</ins>: 
 Extrae elementos de un array en orden.
